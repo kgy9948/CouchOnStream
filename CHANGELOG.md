@@ -1,5 +1,15 @@
 # 변경 내역 · Changelog
 
+## 1.0.1
+
+- 처음 연결할 때 PIN 을 맞게 넣어도 가끔(열여섯 번에 한 번쯤) 틀렸다고 나오던 문제를 고쳤습니다.
+- 안드로이드용 PlayNow Stream 도 함께 나왔습니다.
+
+---
+
+- Pairing no longer says "wrong PIN" now and then (about 1 in 16) when the PIN was right.
+- PlayNow Stream for Android is out too.
+
 ## 1.0.0
 
 첫 버전입니다. PlayNow 에서 게임 스트리밍만 떼어 내 한 앱으로 만들었습니다.
