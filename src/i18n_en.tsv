@@ -1,0 +1,355 @@
+# PlayNow Stream 영어 표 (한국어 → English)
+AYN Odin 2 · Retroid Pocket 5 · 1080p 기기	AYN Odin 2 · Retroid Pocket 5 · 1080p devices
+Steam Deck · 16:10 기기	Steam Deck · 16:10 devices
+AYN Odin 2 Mini · 720p 기기	AYN Odin 2 Mini · 720p devices
+Anbernic RG35XX · RG405M · 4:3 기기	Anbernic RG35XX · RG405M · 4:3 devices
+해상도를 바꾸지 못했습니다 (코드 {0})	Could not change the resolution (code {0})
+해상도 → 	Resolution → 
+해상도 원래대로	Resolution restored
+컨트롤러	Controller
+터치	Touch
+펜	Pen
+마우스	Mouse
+키보드	Keyboard
+클립보드 보내기 (폰 → PC)	Send clipboard (phone → PC)
+클립보드 받기 (PC → 폰)	Read clipboard (PC → phone)
+파일 올리기	Upload files
+파일 받기	Download files
+PC 명령 실행	Run PC commands
+앱 목록 보기	List apps
+화면 보기	View the screen
+앱 실행 · 끝내기	Launch and quit apps
+켜기	On
+열기	Open
+기기 연결 (PIN)	Pair a device (PIN)
+끝내기	Quit
+다시 찾기	Search again
+찾는 중…	Searching…
+앱	Apps
+이름 바꾸기	Rename
+목록에서 지우기	Remove from list
+지우기	Delete
+없음	None
+처음 설정	First-time setup
+시작하기	Get started
+처음 설정 다시	Run first-time setup again
+켜면 이 PC 가 공개 중계 서버(MQTT)를 통해 연결 코드를 가진 기기의 접속 요청을 받고, 암호화된 P2P 터널로 PlayNow Host 의 스트리밍 포트(짝짓기 · 정보 · RTSP · 영상 · 소리 · 조작)를 인터넷 너머로 이어 줍니다. 공유기 포트는 열지 않지만, 연결 코드가 새면 누구나 Host 에 접속을 시도할 수 있게 됩니다 (짝짓기 PIN · 짝지은 기기만 들어오는 것은 그대로). 코드는 짝지은 내 기기에만 주고, 샜다면 '새 코드' 로 바꾸세요. 중계 서버는 봉한(암호화한) 신호만 전달하고 화면 · 입력은 보지 못합니다.	When on, this PC takes connection requests from devices that have the connection code through a public signalling server (MQTT) and carries PlayNow Host's streaming ports (pairing, info, RTSP, video, sound, controls) over the internet in an encrypted P2P tunnel. No router ports are opened, but if the code leaks anyone can try to reach the Host (pairing PIN and paired-devices-only still apply). Give the code only to your own paired devices; if it leaks, make a new code. The signalling server only passes sealed (encrypted) messages and never sees the screen or input.
+꺼짐	Off
+시작하는 중…	Starting…
+기기 {0}대 연결됨	{0} device(s) connected
+대칭 NAT (연결이 어려울 수 있음)	symmetric NAT (may not connect)
+중계에 연결하는 중…	Connecting to the signalling server…
+기다리는 중	Waiting
+중계에 연결하지 못함: 	Could not reach the signalling server: 
+UPnP 꺼짐	UPnP is off
+공유기 확인 전	Router not checked yet
+공유기가 UPnP 에 답하지 않음	The router does not answer UPnP
+공유기 바깥 IP {0} 가 사설 주소 (CGNAT · 이중 NAT) → 밖에서 직접 연결 불가	The router's outside IP {0} is private (CGNAT / double NAT) → no direct connection from outside
+열린 Host 포트 없음	No Host ports open
+바깥 {0} 로 직접 연결 가능	Direct connection possible at {0}
+길 찾는 중	Finding a way
+인터넷 (P2P)	Internet (P2P)
+같은 망	Same network
+다시 보냄 {0}	resent {0}
+P2P 켬	P2P on
+P2P 끔	P2P off
+코드 없음 (먼저 켜기)	No code (turn it on first)
+켜짐	On
+바탕 화면	Desktop
+상태	Status
+연결	Connection
+알 수 없는 명령: {0}	Unknown command: {0}
+해상도	Resolution
+소리	Sound
+자동	Auto
+꺼져 있음	Off
+다시 시작	Restart
+연결된 기기	Connected devices
+연결 코드	Connection code
+새 코드	New code
+보기만	View only
+해제	Unpair
+{0} 의 연결을 지웁니다. 다시 쓰려면 PIN 으로 연결해야 합니다.	Removes {0}'s pairing. It will need a PIN to connect again.
+관리자 확인을 하지 않아 설치하지 않았습니다	Not installed: the admin prompt wasn't accepted
+켜면 PlayNow Host 의 스트리밍 포트(47984 · 47989 · 47998~48000 · 48010)가 인터넷 쪽에 열립니다. 밖에서도 연결할 수 있지만, 누구나 이 PC 에 접속을 시도할 수 있게 됩니다. 연결하려면 여전히 PIN 으로 짝지어야 하고, 짝지은 기기만 들어올 수 있습니다. 설정을 바꾸면 PlayNow Host 가 다시 시작되어 지금 스트리밍이 끊깁니다.	When on, PlayNow Host's streaming ports (47984 · 47989 · 47998–48000 · 48010) are opened to the internet. You can connect from outside, but anyone can then try to connect to this PC. Connecting still needs pairing with a PIN, and only paired devices get in. Changing this restarts PlayNow Host, which ends a stream in progress.
+PlayNow Host 가 설치되어 있지 않습니다	PlayNow Host is not installed
+관리자 권한을 허용해야 바꿀 수 있습니다	Administrator rights are needed to change this
+바꾸지 못했습니다. 로그를 확인하세요	Could not change it. Check the log
+공유기 확인 중…	Checking the router…
+확인 안 함	Not checked
+공유기가 UPnP 를 지원하지 않거나 꺼져 있음	The router does not support UPnP or it is off
+바깥 IP {0}	External IP {0}
+바깥 IP 모름	External IP unknown
+열린 Host 포트 {0}개	{0} Host port(s) open
+화면 받기 프로그램(viewer 폴더)이 없습니다. PlayNow Stream 을 다시 설치하세요.	The viewer (viewer folder) is missing. Please reinstall PlayNow Stream.
+응답이 없습니다	No response
+PIN 은 숫자 4자리입니다	The PIN is 4 digits
+PlayNow Host 가 꺼져 있거나 오래된 버전입니다	PlayNow Host is off or too old
+PIN 이 맞지 않거나 연결 요청이 끝났습니다	The PIN is wrong or the request has ended
+접속	Connect
+앱 · 게임	Apps and games
+더 보기	More
+실행 중: {0}	Running: {0}
+접속 중: {0}	Streaming: {0}
+접속하는 중…	Connecting…
+끊기	Disconnect
+PIN 연결	Pair (PIN)
+이어서	Resume
+거실 게임 PC	Living room PC
+작업실 PC	Studio PC
+회사 PC	Office PC
+노트북	Laptop
+이 PC 공유	Share this PC
+화질 · 소리	Picture and sound
+조작	Controls
+{0} 에 접속	Connect to {0}
+알림 영역에서 계속 기다립니다. 기기가 연결을 요청하면 PIN 창을 띄웁니다.	Still running in the notification area. The PIN window opens when a device asks to pair.
+다른 PC 에 접속해 있습니다. 끝낸 뒤 업데이트하세요.	You are connected to another PC. Finish first, then update.
+다른 PC 의 게임과 화면을 여기서 씁니다. 그 PC 에 PlayNow Stream(또는 PlayNow Host · Sunshine · Apollo)이 있으면 됩니다.	Play another PC's games here. That PC needs PlayNow Stream (or PlayNow Host, Sunshine or Apollo).
+PC 추가	Add a PC
+같은 네트워크에서 찾는 중…	Searching this network…
+PC {0}대를 새로 찾았습니다	Found {0} new PC(s)
+새로 찾은 PC 가 없습니다	No new PCs found
+아직 PC 가 없습니다	No PCs yet
+1. 게임이 있는 PC 에 PlayNow Stream 을 설치하고 '이 PC 공유' 를 켜세요.	1. Install PlayNow Stream on the PC with your games and turn on "Share this PC".
+2. 같은 네트워크면 여기에 저절로 나타납니다. 처음 한 번만 PIN 으로 연결합니다.	2. On the same network it shows up here by itself. You pair with a PIN once.
+3. 밖에 있는 PC 는 'PC 추가' 에 그 PC 의 연결 코드를 넣으세요.	3. For a PC somewhere else, enter its connection code under "Add a PC".
+PC 의 주소(예: 192.168.0.10)나 연결 코드를 넣으세요.\n\n연결 코드는 그 PC 의 PlayNow Stream › 이 PC 공유 › 밖에서 연결 에 있습니다.	Enter the PC's address (e.g. 192.168.0.10) or its connection code.\n\nThe code is on that PC under PlayNow Stream › Share this PC › Connect from outside.
+추가했습니다: {0}	Added: {0}
+앱 · 게임 고르기	Choose an app or game
+실행 중인 앱 끝내기	Quit the running app
+{0} 에서 실행 중인 {1} 을(를) 끝냅니다. 저장하지 않은 내용은 사라집니다.	This quits {1} on {0}. Anything unsaved is lost.
+켜기 (Wake-on-LAN)	Turn on (Wake-on-LAN)
+가상 화면으로 접속	Use a virtual display
+그 PC 의 모니터 대신 이 화면에 맞춘 가상 모니터를 만들어 씁니다 (PlayNow Host · Apollo)	Creates a virtual monitor that fits this screen instead of using that PC's monitor (PlayNow Host, Apollo)
+그 PC 의 글자 크기	Text size on that PC
+밖에서 연결할 코드…	Code for connecting from outside…
+이 PC 를 부를 이름	Name for this PC
+다시 PIN 연결	Pair again
+자세히	Details
+{0} 을(를) 목록에서 지웁니다. 다시 쓰려면 PC 추가로 넣고 PIN 으로 연결하세요.	This removes {0} from the list. To use it again, add it and pair with a PIN.
+집 밖에서도 이 PC 에 접속하려면 그 PC 의 연결 코드를 넣으세요 (이 PC 공유 › 밖에서 연결). 비우면 지웁니다.	To reach this PC from anywhere, enter its connection code (Share this PC › Connect from outside). Leave empty to remove it.
+밖에서 연결할 코드	Code for connecting from outside
+연결 코드가 맞지 않습니다	That connection code is not valid
+상태: {0}	Status: {0}
+연결: {0}	Connection: {0}
+주소: {0}	Address: {0}
+서버: {0}	Server: {0}
+가상 화면: {0}	Virtual display: {0}
+쓸 수 있음	Available
+{0} 에 연결	Connecting to {0}
+인터넷 너머의 PC 로 가는 길을 찾는 중…	Finding a direct path over the internet…
+확인하는 중…	Checking…
+그 PC 에 연결할 수 없습니다	That PC cannot be reached
+이 PC 의 MAC 주소를 아직 모릅니다. 켜져 있을 때 한 번 접속하면 기억합니다.	This PC's MAC address is not known yet. Connect once while it is on and it will be remembered.
+이 PC 의 MAC 주소를 아직 모릅니다. 켜져 있을 때 한 번 접속하면 기억합니다	This PC's MAC address is not known yet. Connect once while it is on and it will be remembered
+{0} 켜는 중	Turning on {0}
+깨우는 신호를 보내고 켜지기를 기다립니다. 그 PC 의 BIOS 와 네트워크 카드에서 Wake-on-LAN 이 켜져 있어야 합니다.	Sent the wake signal, waiting for it to start. Wake-on-LAN must be enabled in that PC's BIOS and network card.
+{0} 와(과) 처음 연결	Pair with {0}
+그 PC 에 이 숫자를 넣으세요. PlayNow Stream 이면 PIN 창이 저절로 뜨고, Sunshine · Apollo 는 웹 설정의 PIN 에 넣습니다.	Enter this number on that PC. PlayNow Stream opens a PIN window by itself; for Sunshine or Apollo use the PIN page of their web settings.
+그 PC 에서 넣기를 기다리는 중…	Waiting for it to be entered on that PC…
+앱 목록을 받지 못했습니다: {0}	Could not get the app list: {0}
+그 PC 의 앱 목록이 비어 있거나, 이 기기에 볼 권한이 없습니다. 그 PC 의 기기 권한을 확인하세요.	That PC's app list is empty, or this device may not see it. Check the device permissions on that PC.
+무엇을 열까요?	What do you want to open?
+이 PC 에서 PlayNow Stream 을 어떻게 쓸까요? 나중에 언제든 바꿀 수 있습니다.	How will you use PlayNow Stream on this PC? You can change this any time.
+건너뛰기	Skip
+다른 PC 의 게임을 여기서 플레이	Play another PC's games here
+이 PC 의 게임을 다른 기기에서 플레이 (공유 프로그램을 설치합니다)	Play this PC's games on other devices (installs the sharing program)
+집 밖에서도 이 PC 에 연결 (P2P 연결 코드)	Reach this PC from anywhere (P2P connection code)
+Windows 를 켜면 알림 영역에서 기다리기	Wait in the notification area when Windows starts
+화질	Quality
+밖에서 연결	Connect from outside
+시작 · 알림 영역	Startup and notification area
+Windows 를 켜면 알림 영역에서 기다리기 (PIN 요청 · 밖에서 연결)	Wait in the notification area when Windows starts (PIN requests, connections from outside)
+창을 닫아도 알림 영역에서 계속 (이 PC 를 공유할 때)	Keep running in the notification area after closing (while sharing this PC)
+같은 네트워크의 PC 를 저절로 찾기	Find PCs on this network automatically
+이 기기의 이름	This device's name
+상대 PC 의 기기 목록에 이 이름으로 보입니다 (다음에 PIN 으로 연결할 때부터).	Shown in the other PC's device list (from the next time you pair).
+오픈 소스	Open source
+PlayNow Stream 은 GPL-3.0 입니다	PlayNow Stream is GPL-3.0
+화면 받기는 Moonlight, 이 PC 공유는 Sunshine · Apollo 를 바탕으로 만들었습니다. 만든 분들께 감사드립니다.	The viewer is based on Moonlight, and sharing is based on Sunshine and Apollo. Thank you to everyone who made them.
+화면 받기 소스	Viewer source
+PlayNow Host 소스	PlayNow Host source
+마지막 접속 기록	Last session log
+아직 접속한 기록이 없습니다	No session log yet
+상대 PC 가 답하지 않습니다. 그 PC 가 켜져 있고 '밖에서 연결'이 켜져 있는지 확인하세요.	That PC does not answer. Make sure it is on and "Connect from outside" is turned on.
+상대 PC 가 연결을 거절했습니다	That PC refused the connection
+양쪽 인터넷이 모두 직접 연결을 막는 방식(대칭 NAT)이라 연결할 수 없습니다. 이때는 Tailscale 을 쓰세요.	Both networks block direct connections (symmetric NAT), so this cannot connect. Use Tailscale in this case.
+상대 PC 까지 가는 길을 찾지 못했습니다. 잠시 뒤 다시 해 보세요.	Could not find a path to that PC. Please try again in a moment.
+이 PC 에서 연결 통로를 열지 못했습니다 ({0})	Could not open the connection on this PC ({0})
+중계(TURN) 서버가 없어 양쪽 모두 대칭 NAT(일부 LTE · 회사 · 학교망)이면 연결되지 않습니다. 그럴 땐 Tailscale 을 쓰세요.	There is no relay (TURN) server, so it cannot connect when both sides use symmetric NAT (some LTE, office and school networks). Use Tailscale then.
+PlayNow 가 이미 P2P 를 맡고 있음 (PlayNow 의 코드를 쓰세요)	PlayNow already handles P2P (use the code from PlayNow)
+P2P 가 꺼져 있습니다 (PlayNowStream p2p on)	P2P is off (PlayNowStream p2p on)
+PIN 이 맞지 않습니다. 다시 해 보세요.	Wrong PIN. Please try again.
+그 PC 가 다른 기기와 연결하는 중입니다. 잠시 뒤 다시 해 보세요.	That PC is pairing with another device. Try again in a moment.
+연결하지 못했습니다. PIN 을 확인하고 다시 해 보세요.	Pairing failed. Check the PIN and try again.
+게임 스트리밍만 하는 PlayNow — 이 PC 를 다른 기기로 보내고, 다른 PC 의 게임을 여기서 플레이	PlayNow for game streaming only: stream this PC to other devices, or play another PC's games here
+PC 이름이나 주소를 주세요 (목록: PlayNowStream list)	Give a PC name or address (see: PlayNowStream list)
+목록에 없는 PC 입니다: {0}	Not in the list: {0}
+목록에 없는 PC 입니다	Not in the list
+저장한 PC 가 없습니다. PlayNowStream add <주소> 또는 list --find	No saved PCs. PlayNowStream add <address> or list --find
+이름	Name
+주소	Address
+연결됨	Paired
+PIN 필요	Needs PIN
+PlayNowStream add <주소[:포트] | 연결 코드>	PlayNowStream add <address[:port] | connection code>
+이미 연결된 PC 입니다	Already paired
+그 PC 에 이 PIN 을 넣으세요: {0}	Enter this PIN on that PC: {0}
+연결했습니다	Paired
+먼저 PIN 으로 연결하세요: PlayNowStream pair <PC>	Pair first: PlayNowStream pair <PC>
+그 이름의 앱이 없습니다 (PlayNowStream apps <PC>)	No app with that name (PlayNowStream apps <PC>)
+깨우는 신호를 보냈습니다	Wake signal sent
+이 PC 는 아직 공유하지 않습니다 (PlayNow Host 없음)	This PC is not shared yet (no PlayNow Host)
+PlayNowStream pin <4자리>	PlayNowStream pin <4 digits>
+기기를 연결했습니다	Device paired
+저장한 PC 와 상태 (--find: 같은 망에서 새로 찾기)	Saved PCs and their state (--find: search this network)
+PC 추가 (밖에 있는 PC 는 연결 코드로)	Add a PC (use the connection code for a PC elsewhere)
+처음 한 번 PIN 으로 연결	Pair once with a PIN
+접속 (앱을 안 쓰면 바탕 화면)	Connect (the desktop if no app is given)
+앱 목록 · 실행 중인 앱 끝내기 · 켜기(Wake-on-LAN) · 목록에서 지우기	App list, quit the running app, turn on (Wake-on-LAN), remove
+이 PC 공유 상태	Sharing state of this PC
+이 PC 에 연결하려는 기기의 PIN 넣기	Enter the PIN of a device that wants to pair with this PC
+밖에서 연결 (연결 코드)	Connect from outside (connection code)
+해상도 (PlayNow Host 가 접속 때 씀)	Resolution (used by PlayNow Host when a device connects)
+켜짐 · PIN 연결 필요	On, needs pairing
+꺼져 있거나 닿지 않음	Off or out of reach
+이 코드의 PC 를 찾지 못했습니다. 그 PC 에서 '밖에서 연결'이 켜져 있는지, 코드가 맞는지 확인하세요.	No PC found for this code. Check the code and that "Connect from outside" is on there.
+주소나 연결 코드가 맞지 않습니다	That is not a valid address or connection code
+{0} 에서 PlayNow Stream · Sunshine · Apollo 를 찾지 못했습니다. 그 PC 가 켜져 있고 공유가 켜져 있는지 확인하세요.	No PlayNow Stream, Sunshine or Apollo at {0}. Make sure that PC is on and sharing.
+다른 PC 에 접속할 때 쓰는 설정입니다. 다음 접속부터 바뀝니다.	Used when you connect to another PC. Changes apply from the next connection.
+빠른 설정	Quick settings
+이 화면에 맞춤	Match this screen
+직접 입력…	Custom…
+해상도 (예: 1600x900)	Resolution (e.g. 1600x900)
+프레임	Frame rate
+이 화면의 주사율	This screen's refresh rate
+해상도와 프레임에 맞춰 자동	Automatic for the resolution and frame rate
+비트레이트	Bitrate
+창	Window
+전체 화면 (테두리 없음)	Full screen (borderless)
+전체 화면 (독점)	Full screen (exclusive)
+화면 찢어짐 막기 (V-Sync)	Prevent tearing (V-Sync)
+프레임을 고르게 (움직임이 부드럽지만 조금 늦어짐)	Even frame pacing (smoother, slightly more delay)
+HDR (두 화면이 모두 HDR 일 때)	HDR (when both screens support it)
+접속 중 속도 · 지연 표시	Show speed and latency while connected
+그 PC 의 해상도를 이 화면에 맞추기	Match that PC's resolution to this screen
+채널	Channels
+스테레오	Stereo
+5.1 채널	5.1 surround
+7.1 채널	7.1 surround
+그 PC 에서도 소리 내기	Also play sound on that PC
+다른 창을 쓰는 동안 소리 끄기	Mute while another window is active
+고급	Advanced
+문제가 있을 때만 바꾸세요	Change only if something is wrong
+코덱	Codec
+디코더	Decoder
+그래픽 카드	Graphics card
+색을 줄이지 않기 (YUV 4:4:4 · 글자가 또렷해짐 · 지원하는 PC 만)	Full colour (YUV 4:4:4, sharper text, supported PCs only)
+마우스 · 키보드 · 게임패드가 그 PC 에서 어떻게 움직일지 정합니다.	How the mouse, keyboard and gamepad behave on that PC.
+마우스 · 키보드	Mouse and keyboard
+게임용 (화면 안에 가둠)	For games (locked to the window)
+작업용 (자유롭게 드나듦)	For work (moves in and out freely)
+Windows 키 · Alt+Tab	Windows key, Alt+Tab
+전체 화면일 때 그 PC 로 보내기	Send to that PC in full screen
+늘 그 PC 로 보내기	Always send to that PC
+이 PC 에서 쓰기	Use on this PC
+휠 방향 뒤집기	Reverse the scroll wheel
+터치 화면을 트랙패드처럼 쓰기	Use the touch screen as a trackpad
+복사한 글을 두 PC 에서 함께 쓰기	Share copied text between both PCs
+접속 창으로 들어갈 때 이 PC 의 글을 보내고, 나올 때 그 PC 의 글을 가져옵니다. 암호 관리자가 표시한 글은 보내지 않습니다. PlayNow Host · Apollo 에서, 클립보드를 허락한 기기만 됩니다.	Your copied text is sent when you enter the stream window, and that PC's text is fetched when you leave. Text marked by password managers is not sent. Works with PlayNow Host and Apollo, for devices allowed to use the clipboard.
+게임패드	Gamepad
+게임패드 여러 개 쓰기	Use several gamepads
+A/B · X/Y 바꾸기 (닌텐도 배치)	Swap A/B and X/Y (Nintendo layout)
+다른 창을 쓰는 동안에도 게임패드 보내기	Send gamepad input even when another window is active
+게임패드로 이 앱도 다루기 (방향 = 이동 · A = 누르기 · LB/RB = 메뉴)	Control this app with a gamepad (D-pad to move, A to press, LB/RB for pages)
+끝낼 때	When you finish
+접속을 끝내면 그 PC 의 게임도 끝내기	Also quit the game on that PC when I disconnect
+접속 중 단축키	Shortcuts while connected
+접속 끝내기 (게임패드: Start + Select + LB + RB)	Disconnect (gamepad: Start + Select + LB + RB)
+마우스 · 키보드 잠깐 놓아주기	Release the mouse and keyboard
+전체 화면 ↔ 창	Full screen ↔ window
+최소화	Minimize
+속도 · 지연 표시 (게임패드: Select + LB + RB + X)	Show speed and latency (gamepad: Select + LB + RB + X)
+게임용 ↔ 작업용 마우스	Game ↔ work mouse
+이 PC 에 복사한 글을 그 PC 에 입력	Type this PC's copied text on that PC
+이 PC 의 게임과 화면을 휴대폰 · 태블릿 · 다른 PC 에서 씁니다. PlayNow Stream · PlayNow · Moonlight · Artemis 앱으로 접속할 수 있습니다.	Use this PC's games and screen from a phone, tablet or another PC, with PlayNow Stream, PlayNow, Moonlight or Artemis.
+공유 상태	Sharing
+아직 이 PC 는 공유하지 않습니다.	This PC is not shared yet.
+이 PC 공유 시작	Start sharing this PC
+공유 프로그램(PlayNow Host)을 이 앱 폴더에 설치합니다. PC 를 켜면 로그인 전에도 접속할 수 있고, 연결은 PIN 으로 허락한 기기만 됩니다.	Installs the sharing program (PlayNow Host) in this app's folder. You can connect as soon as the PC is on, even before signing in, and only devices you allowed with a PIN can connect.
+다른 기기가 이 PC 를 쓰는 중	A device is using this PC
+기기가 연결됨	A device is connected
+켜짐 · 연결을 기다리는 중	On, waiting for a device
+접속할 기기에서 이 PC 를 고르면 숫자 4자리가 나옵니다. 그때 이 PC 에 PIN 창이 저절로 뜹니다.	Pick this PC on your device and it shows 4 digits. The PIN window then opens here by itself.
+이 PC 의 이름	This PC's name
+PlayNow 와 함께 설치된 PlayNow Host 를 같이 씁니다. 삭제는 PlayNow 에서 하세요.	Uses the PlayNow Host installed with PlayNow. Remove it from PlayNow.
+이 PC 에 접속할 수 있게 허락한 기기와 할 수 있는 일	Devices allowed to connect, and what they may do
+집 밖에서도 공유기 설정 없이 이 PC 에 직접 연결 (P2P, 암호화)	Connect directly from anywhere without touching the router (P2P, encrypted)
+밖에서 연결 켜기	Allow connections from outside
+복사	Copy
+복사했습니다	Copied
+QR 보기	Show QR
+새 코드를 만들면 예전 코드를 가진 기기는 밖에서 연결할 수 없습니다.	With a new code, devices that have the old one can no longer connect from outside.
+PlayNow Stream 이 켜져 있는 동안(알림 영역 포함) 동작합니다. 코드는 내 기기에만 넣으세요.	Works while PlayNow Stream is running (also in the notification area). Enter the code only on your own devices.
+Windows 를 켜면 자동으로 기다리기	Start waiting when Windows starts
+접속했을 때	While a device is connected
+이 PC 의 해상도를 접속한 기기에 맞추고, 끝나면 되돌리기	Match this PC's resolution to the device and restore it afterwards
+공유 프로그램에 적용하지 못했습니다	The sharing program did not accept the change
+소리가 나는 곳	Play sound on
+공유 프로그램 (PlayNow Host)	Sharing program (PlayNow Host)
+버전	Version
+업데이트 확인	Check for updates
+v{0} 설치	Install v{0}
+최신	up to date
+고급 설정 (인코더 · 화면 · 앱 목록)	Advanced settings (encoder, display, app list)
+공유 끝내고 지우기	Stop sharing and remove
+접속한 기기에서만	The connected device only
+이 PC 에서만	This PC only
+이 PC 와 접속한 기기 둘 다	Both this PC and the device
+기기 목록을 읽지 못했습니다	Could not read the device list
+공유가 꺼져 있습니다	Sharing is off
+아직 연결한 기기가 없습니다	No paired devices yet
+모두 허용	Allow everything
+직접 고르기…	Choose…
+새로 연결하는 기기에 모두 허용 (마우스 · 키보드 · 앱 실행까지)	Allow everything for newly paired devices (mouse, keyboard, starting apps)
+꺼 두면 새 기기는 보기만 됩니다. 처음 연결한 기기는 여기서 '모두 허용' 으로 바꿔 주세요.	When off, new devices can only view. Change them to "Allow everything" here after pairing.
+거실 TV	Living room TV
+읽는 중…	Reading…
+이 기기가 할 수 있는 일	What this device may do
+저장	Save
+QR 코드	QR code
+휴대폰의 PlayNow Stream › PC 추가 에서 이 코드를 읽으세요. 이 코드를 가진 사람은 이 PC 에 연결을 시도할 수 있으니 다른 사람에게 보여 주지 마세요.	Scan it on your phone in PlayNow Stream › Add a PC. Anyone with this code can try to connect to this PC, so do not show it to others.
+접속하려는 기기에 보이는 숫자 4자리를 넣으세요. 내가 연결하려는 기기가 아니면 취소하세요.	Enter the 4 digits shown on the device. Cancel if it is not your device.
+기기 연결	Pair a device
+공유 프로그램 PlayNow Host 를 받아 {0} 에 설치합니다. 자동 시작 서비스, 방화벽 허용, 가상 게임패드 드라이버(ViGEmBus)까지 함께 설치하며 관리자 권한을 한 번 묻습니다.	Downloads the sharing program PlayNow Host and installs it to {0}, with an automatic-start service, a firewall rule and the virtual gamepad driver (ViGEmBus). Windows asks for administrator rights once.
+Sunshine · Apollo 가 켜져 있습니다. 같은 포트를 쓰기 때문에 그 서비스는 멈추고 '수동' 으로 바뀝니다 (지우지 않습니다).	Sunshine or Apollo is running. It uses the same ports, so its service is stopped and set to Manual (it is not removed).
+설치	Install
+이 PC 공유 준비	Getting ready to share this PC
+받는 중…	Downloading…
+설치하는 중…	Installing…
+관리자 확인을 기다리는 중…	Waiting for the administrator prompt…
+설치하지 못했습니다: {0}	Could not install: {0}
+확인하지 못했습니다: {0}	Could not check: {0}
+지금 접속한 기기의 연결이 끊깁니다. 업데이트할까요?	The connected device will be disconnected. Update now?
+공유 프로그램 업데이트	Updating the sharing program
+받아서 바꾸는 중… 접속이 잠깐 끊깁니다.	Downloading and replacing… connections drop for a moment.
+업데이트하지 못했습니다: {0}	Could not update: {0}
+공유 프로그램과 그 설정(연결한 기기 · 앱 목록)을 모두 지웁니다. 다시 공유하려면 기기를 처음부터 연결해야 합니다.	This removes the sharing program and its settings (paired devices, app list). To share again you must pair your devices from scratch.
+지우지 못했습니다. 관리자 확인을 했는지 보고 다시 해 보세요.	Could not remove it. Accept the administrator prompt and try again.
+균형	Balanced
+저지연	Low latency
+고화질	High quality
+데이터 절약	Data saver
+취소	Cancel
+닫기	Close
+테마	Theme
+언어	Language
+설정 · 기록 위치: 	Settings and logs: 
+켬	On
+끔	Off
+연결하기	Pair
+마우스 · 키보드 · 앱 실행까지 모두 허용 (끄면 보기만)	Allow everything: mouse, keyboard, starting apps (off = view only)
+이 기기에는 보기만 허용되어 있습니다. 그 PC 의 PlayNow Stream › 이 PC 공유 › 연결된 기기에서 이 기기를 '모두 허용' 으로 바꿔 주세요.	This device may only view. On that PC, open PlayNow Stream › Share this PC › Paired devices and set this device to "Allow everything".
+연결을 도와주는 중계 서버에 닿지 못했습니다: {0}	Could not reach the signalling servers: {0}
+PC 켜기	Turn on
+영상	Picture

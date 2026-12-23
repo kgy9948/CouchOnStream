@@ -1,0 +1,10 @@
+PlayNow Stream (C) 2026 NAMU.LABS, GNU GPL v3 (see LICENSE)
+
+The installer and the portable zip also contain or install:
+- PlayNowStreamEngine (viewer folder): a modified Moonlight Qt, (C) Moonlight Game Streaming Project and contributors, GPL-3.0
+  Source: https://github.com/kgy9948/PlayNowStreamEngine (branch playnow-stream)
+  With Qt 6 (LGPL-3.0), FFmpeg (LGPL-2.1+), SDL2 / SDL3 (zlib), OpenSSL (Apache-2.0), libplacebo (LGPL-2.1+), dav1d (BSD-2), Opus (BSD-3),
+  moonlight-common-c (GPL-3.0), qmdnsengine (MIT), SDL_GameControllerDB (zlib)
+- PlayNow Host (downloaded only when you turn on sharing): a modified Apollo / Sunshine, GPL-3.0
+  Source: https://github.com/kgy9948/PlayNowHost
+- QRCoder (MIT)

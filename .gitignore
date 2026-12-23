@@ -1,0 +1,7 @@
+# build output
+bin/
+obj/
+out/
+viewer/
+*.user
+.vs/
