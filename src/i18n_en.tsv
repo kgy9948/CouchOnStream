@@ -318,7 +318,7 @@ v{0} 설치	Install v{0}
 이 기기가 할 수 있는 일	What this device may do
 저장	Save
 QR 코드	QR code
-휴대폰의 PlayNow Stream › PC 추가 에서 이 코드를 읽으세요. 이 코드를 가진 사람은 이 PC 에 연결을 시도할 수 있으니 다른 사람에게 보여 주지 마세요.	Scan it on your phone in PlayNow Stream › Add a PC. Anyone with this code can try to connect to this PC, so do not show it to others.
+휴대폰의 카메라 앱으로 이 코드를 비추고 링크를 열면 PlayNow Stream 에 이 PC 가 추가됩니다. 이 코드를 가진 사람은 이 PC 에 연결을 시도할 수 있으니 다른 사람에게 보여 주지 마세요.	Point your phone's camera app at this code and open the link to add this PC to PlayNow Stream. Anyone with this code can try to connect to this PC, so do not show it to others.
 접속하려는 기기에 보이는 숫자 4자리를 넣으세요. 내가 연결하려는 기기가 아니면 취소하세요.	Enter the 4 digits shown on the device. Cancel if it is not your device.
 기기 연결	Pair a device
 공유 프로그램 PlayNow Host 를 받아 {0} 에 설치합니다. 자동 시작 서비스, 방화벽 허용, 가상 게임패드 드라이버(ViGEmBus)까지 함께 설치하며 관리자 권한을 한 번 묻습니다.	Downloads the sharing program PlayNow Host and installs it to {0}, with an automatic-start service, a firewall rule and the virtual gamepad driver (ViGEmBus). Windows asks for administrator rights once.

@@ -125,7 +125,7 @@ namespace PlayNowStream
             using (var g = new QRCoder.QRCodeGenerator()) using (var d = g.CreateQrCode(link, QRCoder.QRCodeGenerator.ECCLevel.M)) using (var q = new QRCoder.QRCode(d))
             {
                 var img = q.GetGraphic(Math.Max(4, T.Dpi(6)));
-                Dialogs.Custom(this, I18n.T("QR 코드"), I18n.T("휴대폰의 PlayNow Stream › PC 추가 에서 이 코드를 읽으세요. 이 코드를 가진 사람은 이 PC 에 연결을 시도할 수 있으니 다른 사람에게 보여 주지 마세요."), new[] { "닫기" }, b => b.Body.Controls.Add(new PictureBox { Image = img, SizeMode = PictureBoxSizeMode.AutoSize }), 460);
+                Dialogs.Custom(this, I18n.T("QR 코드"), I18n.T("휴대폰의 카메라 앱으로 이 코드를 비추고 링크를 열면 PlayNow Stream 에 이 PC 가 추가됩니다. 이 코드를 가진 사람은 이 PC 에 연결을 시도할 수 있으니 다른 사람에게 보여 주지 마세요."), new[] { "닫기" }, b => b.Body.Controls.Add(new PictureBox { Image = img, SizeMode = PictureBoxSizeMode.AutoSize }), 460);
             }
         }
 
