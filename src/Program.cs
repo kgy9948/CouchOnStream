@@ -21,13 +21,15 @@ namespace PlayNowStream
         {
             Kit.Meta = new AppMeta
             {
-                Name = "PlayNowStream", Title = "PlayNow Stream", License = "GPL-3.0", Repo = "kgy9948/PlayNowStream", Brand = Color.FromArgb(0xE8, 0x4A, 0x9A),
-                DescKo = "게임 스트리밍만 하는 PlayNow — 이 PC 를 다른 기기로 보내고, 다른 PC 의 게임을 여기서 플레이", DescEn = "PlayNow for game streaming only: stream this PC to other devices, or play another PC's games here",
+                Name = "CouchOnStream", OldNames = new[] { "PlayNowStream" }, Title = "CouchOn Stream", License = "GPL-3.0", Repo = "kgy9948/CouchOnStream", Brand = Color.FromArgb(0xB6, 0x27, 0x79), BrandDark = Color.FromArgb(0xE0, 0x6D, 0xAF),
+                DescKo = "게임 스트리밍만 하는 CouchOn — 이 PC 를 다른 기기로 보내고, 다른 PC 의 게임을 여기서 플레이", DescEn = "CouchOn for game streaming only: stream this PC to other devices, or play another PC's games here",
                 UpdateKo = "다른 PC 에 접속해 플레이 중이라면 끝낸 뒤 업데이트하세요. 이 PC 를 보고 있는 기기의 연결은 끊기지 않습니다 (밖에서 연결 중이면 잠깐 끊김).",
                 UpdateEn = "If you are playing on another PC, finish first. Devices streaming from this PC stay connected (connections from outside drop for a moment).",
-                NeedsAdmin = false, ExtraThemes = false, Cli = true,
+                NeedsAdmin = false, ExtraThemes = false, Cli = true, TrayArg = "--tray",
             };
             if (Updater.HandleApplyUpdate(args)) return 0;
+            // 옛 이름(PlayNowStream.exe)으로 불렸으면 새 exe 로 (이미 설치된 Host 가 부름)
+            if (Renamed.Handover(args, Kit.Meta.Name, Kit.Meta.OldNames, out int rc0, args.Length > 0 && args[0] != "--tray")) return rc0;
             if (args.Length >= 2 && args[0] == "--shot") { DevShot.Run(args, () => { MainForm.Demo(); return new MainForm(); }); return 0; }
             if (args.Length >= 1 && args[0] == "--install-host") return HostSetup.RunElevated(args.Skip(1).FirstOrDefault());
             if (args.Length >= 1 && args[0] == "--uninstall-host") return HostSetup.UninstallElevated();
@@ -38,6 +40,7 @@ namespace PlayNowStream
             if (args.Length > 0 && (args[0] == "--help" || args[0] == "/?")) return CliMain(new[] { "help" });
             StartHidden = args.Contains("--tray");
             if (!First()) { if (!StartHidden) Send("show"); return 0; }
+            OldExe.KeepLater();
             new Thread(PipeLoop) { IsBackground = true, Name = "pipe" }.Start();
             Kit.RunGui(() => new MainForm());
             P2p.P2pClient.CloseAll(); P2p.P2pHost.Stop(); Engine.StopBridge();
@@ -89,7 +92,7 @@ namespace PlayNowStream
 
         static async Task<Pc> Need(List<string> a)
         {
-            if (a.Count == 0) throw new Exception(I18n.T("PC 이름이나 주소를 주세요 (목록: PlayNowStream list)"));
+            if (a.Count == 0) throw new Exception(I18n.T("PC 이름이나 주소를 주세요 (목록: CouchOnStream list)"));
             var p = Pcs.Find(a[0]) ?? throw new Exception(I18n.F("목록에 없는 PC 입니다: {0}", a[0])); a.RemoveAt(0);
             await Pcs.Check(p); return p;
         }
@@ -103,13 +106,13 @@ namespace PlayNowStream
                     if (Cli.Flag(a, "--find")) await Pcs.Discover();
                     await Pcs.CheckAll();
                     if (Cli.Json) { Cli.JsonOut(Pcs.All.Select(p => (object)MiniJson.O("name", p.Name, "uuid", p.Uuid, "address", p.Address, "port", (double)p.Port, "state", p.State.ToString().ToLowerInvariant(), "paired", p.Paired, "running", p.RunningApp)).ToList()); return 0; }
-                    if (Pcs.All.Count == 0) { Cli.Out("저장한 PC 가 없습니다. PlayNowStream add <주소> 또는 list --find"); return 0; }
+                    if (Pcs.All.Count == 0) { Cli.Out("저장한 PC 가 없습니다. CouchOnStream add <주소> 또는 list --find"); return 0; }
                     Cli.Table(new[] { I18n.T("이름"), I18n.T("주소"), I18n.T("상태"), I18n.T("연결") }, Pcs.All.Select(p => (IList<string>)new[] { p.Name, p.Address, PcText.State(p), I18n.T(p.Paired ? "연결됨" : "PIN 필요") }));
                     return 0;
                 }
                 case "add":
                 {
-                    if (a.Count == 0) { Cli.Err("PlayNowStream add <주소[:포트] | 연결 코드>"); return 2; }
+                    if (a.Count == 0) { Cli.Err("CouchOnStream add <주소[:포트] | 연결 코드>"); return 2; }
                     var p = await PcText.FromInput(a[0]); Cli.Out(I18n.F("추가했습니다: {0}", p.Name)); return 0;
                 }
                 case "remove": { var p = Pcs.Find(a.FirstOrDefault() ?? "") ?? throw new Exception(I18n.T("목록에 없는 PC 입니다")); Pcs.Remove(p); return 0; }
@@ -132,10 +135,10 @@ namespace PlayNowStream
                     var p = await Need(a);
                     if (p.State == PcState.Outside) { await P2p.P2pClient.Ensure(p.Code, Engine.DeviceName, CancellationToken.None); await Pcs.Check(p); }
                     if (p.State != PcState.Online) { Cli.Err("그 PC 에 연결할 수 없습니다"); return 1; }
-                    if (!p.Paired) { Cli.Err("먼저 PIN 으로 연결하세요: PlayNowStream pair <PC>"); return 1; }
+                    if (!p.Paired) { Cli.Err("먼저 PIN 으로 연결하세요: CouchOnStream pair <PC>"); return 1; }
                     if (p.Apps.Count == 0) await Pcs.LoadApps(p);
                     var app = a.Count > 0 ? p.Apps.FirstOrDefault(x => x.Name.Equals(a[0], StringComparison.OrdinalIgnoreCase)) : Pcs.DesktopApp(p);
-                    if (app == null) { Cli.Err("그 이름의 앱이 없습니다 (PlayNowStream apps <PC>)"); return 1; }
+                    if (app == null) { Cli.Err("그 이름의 앱이 없습니다 (CouchOnStream apps <PC>)"); return 1; }
                     var s = Engine.Start(p, app, p.Active, p.ActivePort, p.ViaTunnel);
                     while (!s.P.HasExited) await Task.Delay(200);
                     await Task.Delay(200);
@@ -150,11 +153,12 @@ namespace PlayNowStream
                 {
                     var h = Remote.HostInfo();
                     if (Cli.Json) { Cli.JsonOut(MiniJson.O("installed", h.dir.Length > 0, "running", h.running, "state", h.state, "version", HostUpdate.Installed(), "shared", HostSetup.Shared)); return 0; }
-                    Cli.Out(h.dir.Length == 0 ? I18n.T("이 PC 는 아직 공유하지 않습니다 (PlayNow Host 없음)") : "PlayNow Host " + HostUpdate.Installed() + " · " + (h.running ? I18n.T("켜짐") + " · " + h.state : I18n.T("꺼짐"))); return 0;
+                    Cli.Out(h.dir.Length == 0 ? I18n.T("이 PC 는 아직 공유하지 않습니다 (StreamOn 없음)") : "StreamOn " + HostUpdate.Installed() + " · " + (h.running ? I18n.T("켜짐") + " · " + h.state : I18n.T("꺼짐"))); return 0;
                 }
-                case "pin": { if (a.Count == 0) { Cli.Err("PlayNowStream pin <4자리>"); return 2; } var err = HostLink.SendPin(a[0], ""); if (err != null) { Cli.Err(err); return 1; } Cli.Out("기기를 연결했습니다"); return 0; }
+                case "pin": { if (a.Count == 0) { Cli.Err("CouchOnStream pin <4자리>"); return 2; } var err = HostLink.SendPin(a[0], ""); if (err != null) { Cli.Err(err); return 1; } Cli.Out("기기를 연결했습니다"); return 0; }
                 case "selftest": return a.Count > 0 && a[0] == "net" ? SelfTest.Net() : SelfTest.Run();
-                case "version": Cli.Out("PlayNow Stream " + Kit.Version); return 0;
+                case "update": return Updater.Command(a);
+                case "version": Cli.Out("CouchOn Stream " + Kit.Version); return 0;
                 case "help": case "-h": Help(); return 0;
                 default: Cli.Err(I18n.F("알 수 없는 명령: {0}", cmd)); Help(); return 2;
             }
@@ -175,7 +179,7 @@ namespace PlayNowStream
 
         static void Help()
         {
-            Cli.Out("PlayNow Stream " + Kit.Version + " — " + I18n.T(Kit.Meta.DescKo)); Cli.Out("");
+            Cli.Out("CouchOn Stream " + Kit.Version + " — " + I18n.T(Kit.Meta.DescKo)); Cli.Out("");
             foreach (var (u, d) in new[] {
                 ("list [--find] [--json]", "저장한 PC 와 상태 (--find: 같은 망에서 새로 찾기)"),
                 ("add <주소[:포트] | 연결 코드>", "PC 추가 (밖에 있는 PC 는 연결 코드로)"),
@@ -185,8 +189,8 @@ namespace PlayNowStream
                 ("host [--json]", "이 PC 공유 상태"),
                 ("pin <4자리>", "이 PC 에 연결하려는 기기의 PIN 넣기"),
                 ("p2p on|off|code|new|run", "밖에서 연결 (연결 코드)"),
-                ("res <W>x<H>@<Hz> | restore", "해상도 (PlayNow Host 가 접속 때 씀)") })
-            { Cli.Out("  PlayNowStream " + u); Cli.Out("      " + I18n.T(d)); }
+                ("res <W>x<H>@<Hz> | restore", "해상도 (StreamOn 이 접속 때 씀)") })
+            { Cli.Out("  CouchOnStream " + u); Cli.Out("      " + I18n.T(d)); }
         }
     }
 
@@ -218,7 +222,7 @@ namespace PlayNowStream
             }
             if (!Pcs.ParseAddress(s, out var host, out int port)) throw new Exception(I18n.T("주소나 연결 코드가 맞지 않습니다"));
             var i = await Engine.Call("info", 7000, "address", host, "port", (double)port, "httpsPort", 0.0, "cert", "");
-            if (!i.Ok) throw new Exception(I18n.F("{0} 에서 PlayNow Stream · Sunshine · Apollo 를 찾지 못했습니다. 그 PC 가 켜져 있고 공유가 켜져 있는지 확인하세요.", s));
+            if (!i.Ok) throw new Exception(I18n.F("{0} 에서 CouchOn Stream · Sunshine · Apollo 를 찾지 못했습니다. 그 PC 가 켜져 있고 공유가 켜져 있는지 확인하세요.", s));
             Pcs.Hide(i.S("uuid"), false);
             var n = Pcs.Add(new Pc { Uuid = i.S("uuid"), Name = i.S("name"), Address = host, Port = port }); await Pcs.Check(n); return n;
         }

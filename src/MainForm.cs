@@ -184,7 +184,7 @@ namespace PlayNowStream
         void SetupTray()
         {
             if (_tray != null) { SyncTray(); return; }
-            _tray = new NotifyIcon { Icon = Icon, Text = "PlayNow Stream", Visible = false };
+            _tray = new NotifyIcon { Icon = Icon, Text = "CouchOn Stream", Visible = false };
             NoFlicker.KeepTrayIcon(_tray);
             var m = new ContextMenuStrip { Renderer = new TMenuRenderer() };
             m.Opening += (s, e) =>
@@ -205,7 +205,7 @@ namespace PlayNowStream
             if (!_exit && !Rebuilding && !DevShot.On && e.CloseReason == CloseReason.UserClosing && KeepTray)
             {
                 e.Cancel = true; Hide(); _tray.Visible = true;
-                if (!Kit.GetBool("tray.told", false)) { Kit.Set("tray.told", true); _tray.ShowBalloonTip(4000, "PlayNow Stream", I18n.T("알림 영역에서 계속 기다립니다. 기기가 연결을 요청하면 PIN 창을 띄웁니다."), ToolTipIcon.Info); }
+                if (!Kit.GetBool("tray.told", false)) { Kit.Set("tray.told", true); _tray.ShowBalloonTip(4000, "CouchOn Stream", I18n.T("알림 영역에서 계속 기다립니다. 기기가 연결을 요청하면 PIN 창을 띄웁니다."), ToolTipIcon.Info); }
             }
             base.OnFormClosing(e);
         }
@@ -214,15 +214,15 @@ namespace PlayNowStream
         const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
         public static bool AutoRun
         {
-            get { try { using (var k = Registry.CurrentUser.OpenSubKey(RunKey)) return k?.GetValue("PlayNowStream") != null; } catch { return false; } }
-            set { try { using (var k = Registry.CurrentUser.CreateSubKey(RunKey)) { if (value) k.SetValue("PlayNowStream", "\"" + Kit.ExePath + "\" --tray"); else k.DeleteValue("PlayNowStream", false); } } catch (Exception ex) { Kit.Log("자동 실행 설정 실패: " + ex.Message); } }
+            get { try { using (var k = Registry.CurrentUser.OpenSubKey(RunKey)) return k?.GetValue("CouchOnStream") != null; } catch { return false; } }
+            set { try { using (var k = Registry.CurrentUser.CreateSubKey(RunKey)) { if (value) k.SetValue("CouchOnStream", "\"" + Kit.ExePath + "\" --tray"); else k.DeleteValue("CouchOnStream", false); } } catch (Exception ex) { Kit.Log("자동 실행 설정 실패: " + ex.Message); } }
         }
 
         // ── 접속 ──
         FlowLayoutPanel _grid; Label _hint;
         void BuildConnect(FlowLayoutPanel f)
         {
-            Header(f, "접속", "다른 PC 의 게임과 화면을 여기서 씁니다. 그 PC 에 PlayNow Stream(또는 PlayNow Host · Sunshine · Apollo)이 있으면 됩니다.");
+            Header(f, "접속", "다른 PC 의 게임과 화면을 여기서 씁니다. 그 PC 에 CouchOn Stream(또는 StreamOn · Sunshine · Apollo)이 있으면 됩니다.");
             var add = new TButton("PC 추가", BtnKind.Primary, "\uE710"); add.Click += async (s, e) => await AddPc();
             var find = new TButton("다시 찾기", BtnKind.Normal, "\uE721"); find.Click += async (s, e) => { find.Enabled = false; _hint.Text = I18n.T("같은 네트워크에서 찾는 중…"); int n = _demo ? 0 : await Pcs.Discover(); await Pcs.CheckAll(); if (IsDisposed || find.IsDisposed) return; find.Enabled = true; _hint.Text = n > 0 ? I18n.F("PC {0}대를 새로 찾았습니다", n) : I18n.T("새로 찾은 PC 가 없습니다"); };
             _hint = L.Text("", true); var row = L.Row(add, find, _hint); row.Margin = new Padding(0, 0, 0, T.Dpi(14)); f.Controls.Add(row);
@@ -241,7 +241,7 @@ namespace PlayNowStream
         Control Empty()
         {
             var c = new TCard("아직 PC 가 없습니다", null) { Margin = Padding.Empty }; c.SetWidth(T.Dpi(640));
-            Full(c, L.Text("1. 게임이 있는 PC 에 PlayNow Stream 을 설치하고 '이 PC 공유' 를 켜세요.", false, 580));
+            Full(c, L.Text("1. 게임이 있는 PC 에 CouchOn Stream 을 설치하고 '이 PC 공유' 를 켜세요.", false, 580));
             Full(c, L.Text("2. 같은 네트워크면 여기에 저절로 나타납니다. 처음 한 번만 PIN 으로 연결합니다.", false, 580));
             Full(c, L.Text("3. 밖에 있는 PC 는 'PC 추가' 에 그 PC 의 연결 코드를 넣으세요.", false, 580));
             return c;
@@ -266,7 +266,7 @@ namespace PlayNowStream
 
         async Task AddPc()
         {
-            var s = Dialogs.Input(this, I18n.T("PC 의 주소(예: 192.168.0.10)나 연결 코드를 넣으세요.\n\n연결 코드는 그 PC 의 PlayNow Stream › 이 PC 공유 › 밖에서 연결 에 있습니다."), "", I18n.T("PC 추가"));
+            var s = Dialogs.Input(this, I18n.T("PC 의 주소(예: 192.168.0.10)나 연결 코드를 넣으세요.\n\n연결 코드는 그 PC 의 CouchOn Stream › 이 PC 공유 › 밖에서 연결 에 있습니다."), "", I18n.T("PC 추가"));
             if (string.IsNullOrWhiteSpace(s) || _demo) return;
             _hint.Text = I18n.T("찾는 중…");
             try { var p = await PcText.FromInput(s); if (!_hint.IsDisposed) _hint.Text = I18n.F("추가했습니다: {0}", p.Name); }
@@ -281,7 +281,7 @@ namespace PlayNowStream
             I("실행 중인 앱 끝내기", async () => { if (!Dialogs.Confirm(this, I18n.F("{0} 에서 실행 중인 {1} 을(를) 끝냅니다. 저장하지 않은 내용은 사라집니다.", p.Name, p.RunningApp.Length > 0 ? p.RunningApp : I18n.T("앱")), "끝내기", "취소", true)) return; var err = await Pcs.Quit(p); if (err != null) Dialogs.Error(this, err); }, p.State == PcState.Online && p.Game != 0);
             I("켜기 (Wake-on-LAN)", () => Wake(p), p.State != PcState.Online && p.Mac.Length > 0);
             m.Items.Add(new ToolStripSeparator());
-            I("가상 화면으로 접속", () => { p.VirtualDisplay = !p.VirtualDisplay; Pcs.Save(); }, p.CanVirtualDisplay || p.VirtualDisplay, p.VirtualDisplay).ToolTipText = I18n.T("그 PC 의 모니터 대신 이 화면에 맞춘 가상 모니터를 만들어 씁니다 (PlayNow Host · Apollo)");
+            I("가상 화면으로 접속", () => { p.VirtualDisplay = !p.VirtualDisplay; Pcs.Save(); }, p.CanVirtualDisplay || p.VirtualDisplay, p.VirtualDisplay).ToolTipText = I18n.T("그 PC 의 모니터 대신 이 화면에 맞춘 가상 모니터를 만들어 씁니다 (StreamOn · Apollo)");
             var sc = new ToolStripMenuItem(I18n.T("그 PC 의 글자 크기")) { Enabled = p.VirtualDisplay }; foreach (var v in new[] { 100, 125, 150, 175, 200 }) { int k = v; var i = new ToolStripMenuItem(v + "%") { Checked = p.Scale == v }; i.Click += (s, e) => { p.Scale = k; Pcs.Save(); }; sc.DropDownItems.Add(i); }
             m.Items.Add(sc);
             I("밖에서 연결할 코드…", () => EditCode(p));
@@ -303,7 +303,7 @@ namespace PlayNowStream
         }
         void Details(Pc p)
         {
-            var kind = p.Kind == "playnow" ? "PlayNow Host" : p.Kind == "nvidia" ? "NVIDIA GeForce Experience" : p.Kind.Length > 0 ? "Sunshine · Apollo" : "-";
+            var kind = p.Kind == "playnow" ? "StreamOn" : p.Kind == "nvidia" ? "NVIDIA GeForce Experience" : p.Kind.Length > 0 ? "Sunshine · Apollo" : "-";
             Dialogs.Info(this, string.Join("\n", I18n.F("상태: {0}", PcText.State(p)), I18n.F("연결: {0}", PcText.Route(p).Length > 0 ? PcText.Route(p) : "-"), I18n.F("주소: {0}", p.Address.Length > 0 ? p.Address + ":" + p.Port : "-"), I18n.F("서버: {0}", kind),
                 I18n.F("가상 화면: {0}", I18n.T(p.CanVirtualDisplay ? "쓸 수 있음" : "없음")), I18n.F("MAC: {0}", p.Mac.Length > 0 ? p.Mac : "-")), p.Name);
         }
@@ -340,7 +340,7 @@ namespace PlayNowStream
         bool DoPair(Pc p)
         {
             var pin = Pcs.NewPin(); string err = null; bool done = false;
-            Dialogs.Custom(this, I18n.F("{0} 와(과) 처음 연결", p.Name), I18n.T("그 PC 에 이 숫자를 넣으세요. PlayNow Stream 이면 PIN 창이 저절로 뜨고, Sunshine · Apollo 는 웹 설정의 PIN 에 넣습니다."), new[] { "취소" }, b =>
+            Dialogs.Custom(this, I18n.F("{0} 와(과) 처음 연결", p.Name), I18n.T("그 PC 에 이 숫자를 넣으세요. CouchOn Stream 이면 PIN 창이 저절로 뜨고, Sunshine · Apollo 는 웹 설정의 PIN 에 넣습니다."), new[] { "취소" }, b =>
             {
                 b.Body.Controls.Add(new Label { Text = string.Join(" ", pin.ToCharArray()), AutoSize = true, Font = new Font(T.Cur.Huge.FontFamily, T.Cur.Huge.Size * 1.5f, FontStyle.Bold), ForeColor = T.Cur.Accent, BackColor = Color.Transparent, Margin = new Padding(0, T.Dpi(10), 0, T.Dpi(10)) });
                 b.Body.Controls.Add(L.Text("그 PC 에서 넣기를 기다리는 중…", true));
@@ -399,7 +399,7 @@ namespace PlayNowStream
             if (!DevShot.On) Kit.Set("firstrun.done", true);
             TCheck play = null, share = null, outside = null, boot = null, auto = null; TCombo th = null, lg = null, q = null; var themes = Kit.ThemeChoices; var langs = new[] { "auto", "ko", "en" };
             string th0 = Kit.Get("theme", "auto"), lg0 = Kit.Get("lang", "auto");
-            int r = Dialogs.Custom(this, I18n.T("처음 설정"), I18n.T("이 PC 에서 PlayNow Stream 을 어떻게 쓸까요? 나중에 언제든 바꿀 수 있습니다."), new[] { "시작하기", "건너뛰기" }, b =>
+            int r = Dialogs.Custom(this, I18n.T("처음 설정"), I18n.T("이 PC 에서 CouchOn Stream 을 어떻게 쓸까요? 나중에 언제든 바꿀 수 있습니다."), new[] { "시작하기", "건너뛰기" }, b =>
             {
                 void Add(Control c) { c.Margin = new Padding(0, T.Dpi(3), 0, T.Dpi(3)); b.Body.Controls.Add(c); }
                 Add(play = new TCheck("다른 PC 의 게임을 여기서 플레이") { Checked = true });
@@ -432,9 +432,9 @@ namespace PlayNowStream
             Row(c, "이 기기의 이름", n); Full(c, Sub("상대 PC 의 기기 목록에 이 이름으로 보입니다 (다음에 PIN 으로 연결할 때부터)."));
             var again = new TButton("처음 설정 다시", BtnKind.Normal, "\uE777"); again.Click += (s, e) => { if (!_demo) FirstRun(); }; Full(c, again);
             f.Controls.Add(c);
-            var lic = new TCard("오픈 소스", "PlayNow Stream 은 GPL-3.0 입니다");
+            var lic = new TCard("오픈 소스", "CouchOn Stream 은 GPL-3.0 입니다");
             Full(lic, Sub("화면 받기는 Moonlight, 이 PC 공유는 Sunshine · Apollo 를 바탕으로 만들었습니다. 만든 분들께 감사드립니다."));
-            var l1 = new TButton("화면 받기 소스", BtnKind.Normal); l1.Click += (s, e) => Kit.Open("https://github.com/kgy9948/PlayNowStreamEngine"); var l3 = new TButton("PlayNow Host 소스", BtnKind.Normal); l3.Click += (s, e) => Kit.Open("https://github.com/kgy9948/PlayNowHost");
+            var l1 = new TButton("화면 받기 소스", BtnKind.Normal); l1.Click += (s, e) => Kit.Open("https://github.com/kgy9948/PlayNowStreamEngine"); var l3 = new TButton("StreamOn 소스", BtnKind.Normal); l3.Click += (s, e) => Kit.Open("https://github.com/kgy9948/StreamOn");
             var log = new TButton("마지막 접속 기록", BtnKind.Normal); log.Click += (s, e) => { var p = Path.Combine(Engine.Data, "last-session.log"); if (File.Exists(p)) Kit.Open(p); else Dialogs.Info(this, I18n.T("아직 접속한 기록이 없습니다")); };
             Full(lic, L.Row(l1, l3, log)); f.Controls.Add(lic);
         }

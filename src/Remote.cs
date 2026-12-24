@@ -32,7 +32,7 @@ namespace PlayNowStream
         /// <summary>PlayNow Host: (설치 폴더 · 실행 중 · 상태). 설치 안 됐으면 폴더가 ""</summary>
         public static (string dir, bool running, string state) HostInfo()
         {
-            var h = (name: "PlayNow Host", dir: HostSetup.Find());
+            var h = (name: "StreamOn", dir: HostSetup.Find());
             if (h.dir.Length == 0) return ("", false, "");
             bool run = Running("playnowhost"); string state = "";
             try

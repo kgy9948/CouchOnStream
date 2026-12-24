@@ -51,7 +51,7 @@ namespace PlayNowStream
             if (!Regex.IsMatch(pin, @"^\d{4}$")) return I18n.T("PIN 은 숫자 4자리입니다");
             string token;
             try { token = File.ReadAllText(Path.Combine(Dir, "config", "playnow-local.token")).Trim(); }
-            catch { return I18n.T("PlayNow Host 가 꺼져 있거나 오래된 버전입니다"); }
+            catch { return I18n.T("StreamOn 이 꺼져 있거나 오래된 버전입니다"); }
             try
             {
                 ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12;

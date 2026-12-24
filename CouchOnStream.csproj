@@ -1,20 +1,20 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- PlayNow Stream (PC): 이 PC 공유(PlayNow Host) + 다른 PC 접속(viewer\ = PlayNowStreamEngine, Moonlight 기반).  빌드: dotnet build -c Release -->
+  <!-- CouchOn Stream (PC): 이 PC 공유(StreamOn) + 다른 PC 접속(viewer\ = PlayNowStreamEngine, Moonlight 기반).  빌드: dotnet build -c Release -->
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net48</TargetFramework>
     <LangVersion>latest</LangVersion>
     <Nullable>disable</Nullable>
-    <AssemblyName>PlayNowStream</AssemblyName>
-    <RootNamespace>PlayNowStream</RootNamespace>
+    <AssemblyName>CouchOnStream</AssemblyName>
+    <RootNamespace>CouchOnStream</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>app.ico</ApplicationIcon>
     <PlatformTarget>AnyCPU</PlatformTarget>
     <Prefer32Bit>false</Prefer32Bit>
-    <Version>1.0.1</Version>
-    <Product>PlayNow Stream</Product>
+    <Version>1.1.0</Version>
+    <Product>CouchOn Stream</Product>
     <Company>NAMU.LABS</Company>
-    <AssemblyTitle>PlayNow Stream</AssemblyTitle>
+    <AssemblyTitle>CouchOn Stream</AssemblyTitle>
     <Description>Game streaming only: host and client</Description>
     <DebugType>none</DebugType>
     <SatelliteResourceLanguages>ko</SatelliteResourceLanguages>

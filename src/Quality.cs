@@ -55,7 +55,7 @@ namespace PlayNowStream
             Row(m, "마우스", Cmb(330, new[] { "game", "desktop" }, new[] { "게임용 (화면 안에 가둠)", "작업용 (자유롭게 드나듦)" }, StreamOptions.DesktopMouse ? "desktop" : "game", x => StreamOptions.DesktopMouse = x == "desktop"));
             Row(m, "Windows 키 · Alt+Tab", Cmb(330, new[] { "fullscreen", "always", "never" }, new[] { "전체 화면일 때 그 PC 로 보내기", "늘 그 PC 로 보내기", "이 PC 에서 쓰기" }, StreamOptions.SysKeys, x => StreamOptions.SysKeys = x));
             Full(m, Chk("휠 방향 뒤집기", () => StreamOptions.ReverseScroll, x => StreamOptions.ReverseScroll = x)); Full(m, Chk("터치 화면을 트랙패드처럼 쓰기", () => StreamOptions.TouchTrackpad, x => StreamOptions.TouchTrackpad = x));
-            Full(m, Chk("복사한 글을 두 PC 에서 함께 쓰기", () => StreamOptions.Clipboard, x => StreamOptions.Clipboard = x)); Full(m, Sub("접속 창으로 들어갈 때 이 PC 의 글을 보내고, 나올 때 그 PC 의 글을 가져옵니다. 암호 관리자가 표시한 글은 보내지 않습니다. PlayNow Host · Apollo 에서, 클립보드를 허락한 기기만 됩니다.")); f.Controls.Add(m);
+            Full(m, Chk("복사한 글을 두 PC 에서 함께 쓰기", () => StreamOptions.Clipboard, x => StreamOptions.Clipboard = x)); Full(m, Sub("접속 창으로 들어갈 때 이 PC 의 글을 보내고, 나올 때 그 PC 의 글을 가져옵니다. 암호 관리자가 표시한 글은 보내지 않습니다. StreamOn · Apollo 에서, 클립보드를 허락한 기기만 됩니다.")); f.Controls.Add(m);
             var g = new TCard("게임패드");
             Full(g, Chk("게임패드 여러 개 쓰기", () => StreamOptions.MultiPad, x => StreamOptions.MultiPad = x)); Full(g, Chk("A/B · X/Y 바꾸기 (닌텐도 배치)", () => StreamOptions.SwapAB, x => StreamOptions.SwapAB = x)); Full(g, Chk("다른 창을 쓰는 동안에도 게임패드 보내기", () => StreamOptions.PadBackground, x => StreamOptions.PadBackground = x));
             Full(g, Chk("게임패드로 이 앱도 다루기 (방향 = 이동 · A = 누르기 · LB/RB = 메뉴)", () => Kit.GetBool("pad.nav", true), x => Kit.Set("pad.nav", x))); f.Controls.Add(g);

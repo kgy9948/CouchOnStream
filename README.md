@@ -1,8 +1,10 @@
-# PlayNow Stream
+# CouchOn Stream
 
-**게임 스트리밍만 하는 PlayNow.** 콘솔 홈이나 게임 라이브러리 없이, 이 PC 를 다른 기기로 보내거나 다른 PC 의 게임을 여기서 플레이합니다.
+(옛 이름: PlayNowStream · Formerly PlayNowStream)
 
-🌐 https://kgy9948.github.io/PlayNowStream/ · ⬇ [Windows](https://github.com/kgy9948/PlayNowStream/releases/latest) · [Android](https://github.com/kgy9948/PlayNowAndroid/releases/latest) (`PlayNow-Stream-버전-arm64-v8a.apk`)
+**게임 스트리밍만 하는 CouchOn.** 콘솔 홈이나 게임 라이브러리 없이, 이 PC 를 다른 기기로 보내거나 다른 PC 의 게임을 여기서 플레이합니다.
+
+🌐 https://kgy9948.github.io/CouchOnStream/ · ⬇ [Windows](https://github.com/kgy9948/CouchOnStream/releases/latest) · [Android](https://github.com/kgy9948/CouchOnAndroid/releases/latest) (`CouchOn-Stream-버전-arm64-v8a.apk`)
 
 ## 쓰는 법
 1. 게임이 있는 PC 에 설치하고 **이 PC 공유 › 이 PC 공유 시작**을 누릅니다.
@@ -17,23 +19,23 @@
 - **밖에서 연결:** 공유기 설정 없이 직접 연결 (P2P, AES-256-GCM). 중계 서버가 없어서 양쪽이 모두 대칭 NAT 이면 연결되지 않습니다
 - **화질:** 균형 · 저지연 · 고화질 · 데이터 절약, 해상도 · 프레임 · 비트레이트, H.264 · HEVC · AV1, HDR, YUV 4:4:4, 5.1 · 7.1 채널
 - **조작:** 게임패드 여러 개, 게임용 · 작업용 마우스, Windows 키 보내기, 복사한 글 함께 쓰기, 게임패드로 앱 다루기
-- **호환:** PlayNow · PlayNow Host · Sunshine · Apollo 의 PC 에 접속할 수 있고, 이 PC 에는 Moonlight · Artemis · PlayNow 앱으로도 접속할 수 있습니다
+- **호환:** CouchOn · StreamOn · Sunshine · Apollo 의 PC 에 접속할 수 있고, 이 PC 에는 Moonlight · Artemis · CouchOn 앱으로도 접속할 수 있습니다
 
 ## CLI
 ```
-playnowstream list --find                  # PC 목록 (같은 망에서 찾기)
-playnowstream add 192.168.0.10             # 주소나 연결 코드로 추가
-playnowstream pair MyPC
-playnowstream connect MyPC "Steam Big Picture"
-playnowstream apps MyPC · quit MyPC · wake MyPC
-playnowstream pin 1234                     # 이 PC 에 연결하려는 기기의 PIN
-playnowstream p2p on | off | code | new
+couchonstream list --find                  # PC 목록 (같은 망에서 찾기)
+couchonstream add 192.168.0.10             # 주소나 연결 코드로 추가
+couchonstream pair MyPC
+couchonstream connect MyPC "Steam Big Picture"
+couchonstream apps MyPC · quit MyPC · wake MyPC
+couchonstream pin 1234                     # 이 PC 에 연결하려는 기기의 PIN
+couchonstream p2p on | off | code | new
 ```
 
 ## 빌드
 - 앱: `dotnet build -c Release` (.NET Framework 4.8). `viewer` 폴더에 화면 받기 프로그램이 있어야 접속할 수 있습니다.
 - 화면 받기 프로그램: [PlayNowStreamEngine](https://github.com/kgy9948/PlayNowStreamEngine) 의 `scripts\build-pns.bat` (Visual Studio 2022, Qt 6.11). 나온 `build\viewer` 를 여기 `viewer` 로 복사합니다.
-- 시험: `PlayNowStream.exe selftest`
+- 시험: `CouchOnStream.exe selftest`
 
 ## 라이선스
 GPL-3.0. 화면 받기는 [Moonlight](https://github.com/moonlight-stream/moonlight-qt), 공유는 [Apollo](https://github.com/ClassicOldSong/Apollo) · [Sunshine](https://github.com/LizardByte/Sunshine) 을 바탕으로 만들었습니다. 자세한 것은 [NOTICE](NOTICE) 에 있습니다.
@@ -41,4 +43,4 @@ GPL-3.0. 화면 받기는 [Moonlight](https://github.com/moonlight-stream/moonli
 연락처: kgy9948@naver.com · X [@daenamu_Labs](https://x.com/daenamu_Labs)
 
 ## English
-PlayNow Stream is PlayNow with only the game streaming left in. Share this PC with your phone, tablet or another PC, or play another PC's games here, without a console home or game library. Install it on the PC with your games and press **Share this PC › Start sharing this PC**, install it on the device you play on, pick the PC and enter the 4-digit PIN once. It finds PCs on your network, connects from outside with a connection code (direct P2P, no router settings, no relay), wakes PCs, supports virtual displays, H.264 / HEVC / AV1, HDR, surround sound, several gamepads and a shared text clipboard. It works with PlayNow Host, Sunshine and Apollo hosts and with Moonlight and Artemis clients. GPL-3.0, based on Moonlight, Apollo and Sunshine.
+CouchOn Stream is CouchOn with only the game streaming left in. Share this PC with your phone, tablet or another PC, or play another PC's games here, without a console home or game library. Install it on the PC with your games and press **Share this PC › Start sharing this PC**, install it on the device you play on, pick the PC and enter the 4-digit PIN once. It finds PCs on your network, connects from outside with a connection code (direct P2P, no router settings, no relay), wakes PCs, supports virtual displays, H.264 / HEVC / AV1, HDR, surround sound, several gamepads and a shared text clipboard. It works with StreamOn, Sunshine and Apollo hosts and with Moonlight and Artemis clients. GPL-3.0, based on Moonlight, Apollo and Sunshine.

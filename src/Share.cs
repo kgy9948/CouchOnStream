@@ -15,7 +15,7 @@ namespace PlayNowStream
     {
         void BuildShare(FlowLayoutPanel f)
         {
-            Header(f, "이 PC 공유", "이 PC 의 게임과 화면을 휴대폰 · 태블릿 · 다른 PC 에서 씁니다. PlayNow Stream · PlayNow · Moonlight · Artemis 앱으로 접속할 수 있습니다.");
+            Header(f, "이 PC 공유", "이 PC 의 게임과 화면을 휴대폰 · 태블릿 · 다른 PC 에서 씁니다. CouchOn Stream · CouchOn · Moonlight · Artemis 앱으로 접속할 수 있습니다.");
             var h = _demo ? (dir: "x", running: true, state: "connected") : Remote.HostInfo();
             var t = T.Cur; bool has = h.dir.Length > 0, shared = !_demo && HostSetup.Shared;
 
@@ -23,7 +23,7 @@ namespace PlayNowStream
             if (!has)
             {
                 Full(c, L.Text("아직 이 PC 는 공유하지 않습니다.")); var go = new TButton("이 PC 공유 시작", BtnKind.Primary, "\uE72D"); go.Click += (s, e) => InstallHost(); Full(c, go);
-                Full(c, Sub("공유 프로그램(PlayNow Host)을 이 앱 폴더에 설치합니다. PC 를 켜면 로그인 전에도 접속할 수 있고, 연결은 PIN 으로 허락한 기기만 됩니다."));
+                Full(c, Sub("공유 프로그램(StreamOn)을 이 앱 폴더에 설치합니다. PC 를 켜면 로그인 전에도 접속할 수 있고, 연결은 PIN 으로 허락한 기기만 됩니다."));
                 f.Controls.Add(c); return;
             }
             string st = !h.running ? I18n.T("꺼져 있음") : h.state == "streaming" ? I18n.T("다른 기기가 이 PC 를 쓰는 중") : h.state == "connected" ? I18n.T("기기가 연결됨") : I18n.T("켜짐 · 연결을 기다리는 중");
@@ -32,7 +32,7 @@ namespace PlayNowStream
             Full(c, sl); Full(c, L.Row(pin, re));
             Full(c, Sub("접속할 기기에서 이 PC 를 고르면 숫자 4자리가 나옵니다. 그때 이 PC 에 PIN 창이 저절로 뜹니다."));
             Row(c, "이 PC 의 이름", L.Text(_demo ? "MY-PC" : P2p.P2pHost.HostName())); Row(c, "주소", L.Text(_demo ? "192.168.0.10" : string.Join(" · ", P2p.Tunnel.LocalAddresses().Where(a => a.AddressFamily == System.Net.Sockets.AddressFamily.InterNetwork).Take(4)), true));
-            if (shared) Full(c, Sub("PlayNow 와 함께 설치된 PlayNow Host 를 같이 씁니다. 삭제는 PlayNow 에서 하세요."));
+            if (shared) Full(c, Sub("CouchOn 과 함께 설치된 StreamOn 을 같이 씁니다. 삭제는 CouchOn 에서 하세요."));
             f.Controls.Add(c);
 
             // 기기
@@ -59,7 +59,7 @@ namespace PlayNowStream
                 var nw = new TButton("새 코드", BtnKind.Ghost); nw.Click += (s, e) => { if (!_demo && Dialogs.Confirm(this, "새 코드를 만들면 예전 코드를 가진 기기는 밖에서 연결할 수 없습니다.", "새 코드")) { P2p.P2pHost.NewCode(); RefreshPage(); } };
                 Full(p2, L.Row(copy, qr, nw)); Row(p2, "상태", L.Text(_demo ? I18n.T("기다리는 중") : P2p.P2pHost.StatusText(), true));
                 foreach (var tn in _demo ? new List<P2p.Tunnel>() : P2p.P2pHost.Tunnels) Full(p2, Sub(P2p.P2pHost.Describe(tn)));
-                Full(p2, Sub("PlayNow Stream 이 켜져 있는 동안(알림 영역 포함) 동작합니다. 코드는 내 기기에만 넣으세요."));
+                Full(p2, Sub("CouchOn Stream 이 켜져 있는 동안(알림 영역 포함) 동작합니다. 코드는 내 기기에만 넣으세요."));
                 if (!_demo && !AutoRun) { var ar = new TButton("Windows 를 켜면 자동으로 기다리기", BtnKind.Normal); ar.Click += (s, e) => { AutoRun = true; RefreshPage(); }; Full(p2, ar); }
             }
             f.Controls.Add(p2);
@@ -74,7 +74,7 @@ namespace PlayNowStream
             if (!_demo && h.running) Task.Run(() => HostLink.GetAudio()).ContinueWith(r => Ui(() => { if (au.IsDisposed || r.Result == null) return; au.SelectedIndex = Math.Max(0, Array.IndexOf(ids, r.Result.Mode)); au.Enabled = true; ready = true; }));
 
             // 고급
-            var ad = new TCard("공유 프로그램 (PlayNow Host)"); var ver = L.Text(_demo ? "v0.1.8" : HostUpdate.Installed().Length > 0 ? "v" + HostUpdate.Installed() : "-", true);
+            var ad = new TCard("공유 프로그램 (StreamOn)"); var ver = L.Text(_demo ? "v0.1.8" : HostUpdate.Installed().Length > 0 ? "v" + HostUpdate.Installed() : "-", true);
             var up = new TButton("업데이트 확인", BtnKind.Normal, "\uE895"); up.Click += async (s, e) => { if (!_demo) await UpdateHost(up, ver); };
             Row(ad, "버전", L.Row(ver, up));
             if (!_demo && HostUpdate.Found != null) { up.Text = I18n.F("v{0} 설치", HostUpdate.Found.Version); up.Fit(); }
@@ -125,7 +125,7 @@ namespace PlayNowStream
             using (var g = new QRCoder.QRCodeGenerator()) using (var d = g.CreateQrCode(link, QRCoder.QRCodeGenerator.ECCLevel.M)) using (var q = new QRCoder.QRCode(d))
             {
                 var img = q.GetGraphic(Math.Max(4, T.Dpi(6)));
-                Dialogs.Custom(this, I18n.T("QR 코드"), I18n.T("휴대폰의 카메라 앱으로 이 코드를 비추고 링크를 열면 PlayNow Stream 에 이 PC 가 추가됩니다. 이 코드를 가진 사람은 이 PC 에 연결을 시도할 수 있으니 다른 사람에게 보여 주지 마세요."), new[] { "닫기" }, b => b.Body.Controls.Add(new PictureBox { Image = img, SizeMode = PictureBoxSizeMode.AutoSize }), 460);
+                Dialogs.Custom(this, I18n.T("QR 코드"), I18n.T("휴대폰의 카메라 앱으로 이 코드를 비추고 링크를 열면 CouchOn Stream 에 이 PC 가 추가됩니다. 이 코드를 가진 사람은 이 PC 에 연결을 시도할 수 있으니 다른 사람에게 보여 주지 마세요."), new[] { "닫기" }, b => b.Body.Controls.Add(new PictureBox { Image = img, SizeMode = PictureBoxSizeMode.AutoSize }), 460);
             }
         }
 
@@ -150,7 +150,7 @@ namespace PlayNowStream
                     pin = inp.Text.Trim(); if (r != 0) return;
                     err = SendPin(pin, full.Checked);
                 }
-                if (Visible) { Dialogs.Info(this, I18n.T("기기를 연결했습니다")); if (Page == "share") RefreshPage(); } else _tray?.ShowBalloonTip(4000, "PlayNow Stream", I18n.T("기기를 연결했습니다"), ToolTipIcon.Info);
+                if (Visible) { Dialogs.Info(this, I18n.T("기기를 연결했습니다")); if (Page == "share") RefreshPage(); } else _tray?.ShowBalloonTip(4000, "CouchOn Stream", I18n.T("기기를 연결했습니다"), ToolTipIcon.Info);
             }
             finally { _pinOpen = false; }
         }
@@ -174,7 +174,7 @@ namespace PlayNowStream
         {
             if (_demo) return;
             var other = System.Diagnostics.Process.GetProcesses().Any(p => { using (p) return new[] { "sunshine", "apollo" }.Contains(p.ProcessName.ToLowerInvariant()); });
-            if (!Dialogs.Confirm(this, I18n.F("공유 프로그램 PlayNow Host 를 받아 {0} 에 설치합니다. 자동 시작 서비스, 방화벽 허용, 가상 게임패드 드라이버(ViGEmBus)까지 함께 설치하며 관리자 권한을 한 번 묻습니다.", HostSetup.HomeDir) + (other ? "\n\n" + I18n.T("Sunshine · Apollo 가 켜져 있습니다. 같은 포트를 쓰기 때문에 그 서비스는 멈추고 '수동' 으로 바뀝니다 (지우지 않습니다).") : ""), "설치")) return;
+            if (!Dialogs.Confirm(this, I18n.F("공유 프로그램 StreamOn 을 받아 {0} 에 설치합니다. 자동 시작 서비스, 방화벽 허용, 가상 게임패드 드라이버(ViGEmBus)까지 함께 설치하며 관리자 권한을 한 번 묻습니다.", HostSetup.HomeDir) + (other ? "\n\n" + I18n.T("Sunshine · Apollo 가 켜져 있습니다. 같은 포트를 쓰기 때문에 그 서비스는 멈추고 '수동' 으로 바뀝니다 (지우지 않습니다).") : ""), "설치")) return;
             HostSetup.Result("", ""); bool done = false;
             Dialogs.Progress(this, I18n.T("이 PC 공유 준비"), async (rep, ct) =>
             {

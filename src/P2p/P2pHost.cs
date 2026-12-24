@@ -24,7 +24,7 @@ namespace PlayNowStream.P2p
         static string T(string s) => I18n.T(s);
         public static void Log(string s) { try { Kit.Log(s); } catch { } }
 
-        public const string Warning = "켜면 이 PC 가 공개 중계 서버(MQTT)를 통해 연결 코드를 가진 기기의 접속 요청을 받고, 암호화된 P2P 터널로 PlayNow Host 의 스트리밍 포트(짝짓기 · 정보 · RTSP · 영상 · 소리 · 조작)를 인터넷 너머로 이어 줍니다. 공유기 포트는 열지 않지만, 연결 코드가 새면 누구나 Host 에 접속을 시도할 수 있게 됩니다 (짝짓기 PIN · 짝지은 기기만 들어오는 것은 그대로). 코드는 짝지은 내 기기에만 주고, 샜다면 '새 코드' 로 바꾸세요. 중계 서버는 봉한(암호화한) 신호만 전달하고 화면 · 입력은 보지 못합니다.";
+        public const string Warning = "켜면 이 PC 가 공개 중계 서버(MQTT)를 통해 연결 코드를 가진 기기의 접속 요청을 받고, 암호화된 P2P 터널로 StreamOn 의 스트리밍 포트(짝짓기 · 정보 · RTSP · 영상 · 소리 · 조작)를 인터넷 너머로 이어 줍니다. 공유기 포트는 열지 않지만, 연결 코드가 새면 누구나 Host 에 접속을 시도할 수 있게 됩니다 (짝짓기 PIN · 짝지은 기기만 들어오는 것은 그대로). 코드는 짝지은 내 기기에만 주고, 샜다면 '새 코드' 로 바꾸세요. 중계 서버는 봉한(암호화한) 신호만 전달하고 화면 · 입력은 보지 못합니다.";
         public const string Limits = "중계(TURN) 서버가 없어 양쪽 모두 대칭 NAT(일부 LTE · 회사 · 학교망)이면 연결되지 않습니다. 그럴 땐 Tailscale 을 쓰세요.";
 
         public static bool On => Kit.GetBool("p2p.on", false);
@@ -119,7 +119,7 @@ namespace PlayNowStream.P2p
                 {
                     var m = new Mutex(false, "Global\\NAMU.LABS.PlayNow.P2p");
                     bool got; try { got = m.WaitOne(0); } catch (AbandonedMutexException) { got = true; }
-                    if (!got) { m.Dispose(); State = T("PlayNow 가 이미 P2P 를 맡고 있음 (PlayNow 의 코드를 쓰세요)"); Fire(); return; }
+                    if (!got) { m.Dispose(); State = T("CouchOn 이 이미 P2P 를 맡고 있음 (CouchOn 의 코드를 쓰세요)"); Fire(); return; }
                     _single = m;
                 }
             }
@@ -331,7 +331,7 @@ namespace PlayNowStream.P2p
                 case "run":
                 {
                     // 창 없이 터널만 (시험 · 서비스용). Ctrl+C 로 끝
-                    if (!On) { NowKit.Cli.Err(T("P2P 가 꺼져 있습니다 (PlayNowStream p2p on)")); return 1; }
+                    if (!On) { NowKit.Cli.Err(T("P2P 가 꺼져 있습니다 (CouchOnStream p2p on)")); return 1; }
                     Start();
                     var quit = new ManualResetEvent(false);
                     Console.CancelKeyPress += (s, e) => { e.Cancel = true; quit.Set(); };
@@ -345,7 +345,7 @@ namespace PlayNowStream.P2p
                 }
                 default:
                     NowKit.Cli.Out(T("P2P") + ": " + (On ? T("켜짐") : T("꺼짐")) + (CodeText.Length > 0 ? " · " + CodeText : ""));
-                    NowKit.Cli.Out("PlayNowStream p2p on | off | code | new | run");
+                    NowKit.Cli.Out("CouchOnStream p2p on | off | code | new | run");
                     return 0;
             }
         }

@@ -60,11 +60,13 @@ namespace PlayNowStream
             using (var dst = File.Create(path)) src.CopyTo(dst);
         }
 
+        /// <summary>Host 의 저장소: 옛 이름(PlayNowHost)과 새 이름(StreamOn) 둘 다 받음. 요청은 옛 주소로 보냄 (저장소 이름이 바뀌기 전에도, 바뀐 뒤에도 GitHub 이 새 주소로 넘겨 줌)</summary>
+        const string HostFiles = @"^https://github\.com/kgy9948/(?:StreamOn|PlayNowHost)/releases/download/";
         static HttpWebRequest Req(string url)
         {
             ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12;
             var r = (HttpWebRequest)WebRequest.Create(url);
-            r.UserAgent = "PlayNowStream/" + Kit.Version; r.Accept = "application/vnd.github+json"; r.Timeout = 15000; r.ReadWriteTimeout = 30000;
+            r.UserAgent = "CouchOnStream/" + Kit.Version; r.Accept = "application/vnd.github+json"; r.Timeout = 15000; r.ReadWriteTimeout = 30000;
             r.AllowAutoRedirect = true;
             return r;
         }
@@ -83,9 +85,9 @@ namespace PlayNowStream
                 using (var resp = Req("https://github.com/kgy9948/PlayNowHost/releases/latest/download/playnow-host-latest.json").GetResponse())
                 using (var rd = new StreamReader(resp.GetResponseStream(), Encoding.UTF8)) body = rd.ReadToEnd();
                 string n = Str(body, "name"), u = Str(body, "url"), d = Str(body, "sha256");
-                var nm = Regex.Match(n, @"^PlayNowHost-(\d+\.\d+\.\d+)(-preview)?(?:-win64)?\.zip$");
+                var nm = Regex.Match(n, @"^(?:StreamOn|PlayNowHost)-(\d+\.\d+\.\d+)(-preview)?(?:-win64)?\.zip$");
                 var sm = Regex.Match(body, "\"size\"\\s*:\\s*(\\d+)");
-                if (nm.Success && sm.Success && d.Length == 64 && u.StartsWith("https://github.com/kgy9948/PlayNowHost/releases/download/") && u.EndsWith("/" + n))
+                if (nm.Success && sm.Success && d.Length == 64 && Regex.IsMatch(u, HostFiles) && u.EndsWith("/" + n))
                 { err = null; return new Release { Version = nm.Groups[1].Value, Url = u, Name = n, Sha = d.ToLowerInvariant(), Size = long.Parse(sm.Groups[1].Value) }; }
                 err += "; bad release manifest";
             }
@@ -104,10 +106,10 @@ namespace PlayNowStream
                 var g = Regex.Match(body, "\"generated\"\\s*:\\s*(\\d+)");
                 long age = DateTimeOffset.UtcNow.ToUnixTimeSeconds() - (g.Success ? long.Parse(g.Groups[1].Value) : 0);
                 if (!g.Success || age < 0 || age > 3 * 3600) return null;
-                int at = body.IndexOf("\"PlayNowHost\"");
+                int at = body.IndexOf("\"StreamOn\""); if (at < 0) at = body.IndexOf("\"PlayNowHost\"");
                 if (at < 0) return null;
                 // 그 저장소 목록 안에서 가장 새 zip 이 든 릴리스의 manifest 주소
-                var zips = Regex.Matches(body.Substring(at), "https://github\\.com/kgy9948/PlayNowHost/releases/download/(v[^/\"]+)/PlayNowHost-(\\d+\\.\\d+\\.\\d+)(?:-preview)?(?:-win64)?\\.zip");
+                var zips = Regex.Matches(body.Substring(at), "https://github\\.com/kgy9948/(?:StreamOn|PlayNowHost)/releases/download/(v[^/\"]+)/(?:StreamOn|PlayNowHost)-(\\d+\\.\\d+\\.\\d+)(?:-preview)?(?:-win64)?\\.zip");
                 string tag = null, ver = null;
                 foreach (Match z in zips) if (ver == null || Cmp(z.Groups[2].Value, ver) > 0) { ver = z.Groups[2].Value; tag = z.Groups[1].Value; }
                 if (tag == null) return null;
@@ -115,9 +117,9 @@ namespace PlayNowStream
                 using (var resp = Req("https://github.com/kgy9948/PlayNowHost/releases/download/" + tag + "/playnow-host-latest.json").GetResponse())
                 using (var rd = new StreamReader(resp.GetResponseStream(), Encoding.UTF8)) m = rd.ReadToEnd();
                 string n = Str(m, "name"), u = Str(m, "url"), d = Str(m, "sha256");
-                var nm = Regex.Match(n, @"^PlayNowHost-(\d+\.\d+\.\d+)(-preview)?(?:-win64)?\.zip$");
+                var nm = Regex.Match(n, @"^(?:StreamOn|PlayNowHost)-(\d+\.\d+\.\d+)(-preview)?(?:-win64)?\.zip$");
                 var sm = Regex.Match(m, "\"size\"\\s*:\\s*(\\d+)");
-                if (!nm.Success || !sm.Success || d.Length != 64 || !u.StartsWith("https://github.com/kgy9948/PlayNowHost/releases/download/" + tag + "/") || !u.EndsWith("/" + n)) return null;
+                if (!nm.Success || !sm.Success || d.Length != 64 || !Regex.IsMatch(u, HostFiles + Regex.Escape(tag) + "/") || !u.EndsWith("/" + n)) return null;
                 return new Release { Version = nm.Groups[1].Value, Url = u, Name = n, Sha = d.ToLowerInvariant(), Size = long.Parse(sm.Groups[1].Value) };
             }
             catch { return null; }
@@ -133,7 +135,7 @@ namespace PlayNowStream
                 using (var rd = new StreamReader(resp.GetResponseStream(), Encoding.UTF8)) body = rd.ReadToEnd();
                 Release best = null;
                 // 자산 이름마다 뒤따르는 size · digest · browser_download_url (같은 자산 안: 다음 자산 이름 전까지)
-                var names = Regex.Matches(body, "\"name\"\\s*:\\s*\"(PlayNowHost-(\\d+\\.\\d+\\.\\d+)(?:-preview)?(?:-win64)?\\.zip)\"");
+                var names = Regex.Matches(body, "\"name\"\\s*:\\s*\"((?:StreamOn|PlayNowHost)-(\\d+\\.\\d+\\.\\d+)(?:-preview)?(?:-win64)?\\.zip)\"");
                 foreach (Match nm in names)
                 {
                     int end = body.IndexOf("\"browser_download_url\"", nm.Index);
@@ -143,7 +145,7 @@ namespace PlayNowStream
                     if (a.Length > 4000) continue;
                     string u = Str(a, "browser_download_url"), d = Str(a, "digest");
                     var sm = Regex.Match(a, "\"size\"\\s*:\\s*(\\d+)");
-                    if (!sm.Success || !u.StartsWith("https://github.com/kgy9948/PlayNowHost/releases/download/") || !u.EndsWith("/" + nm.Groups[1].Value) || !d.StartsWith("sha256:")) continue;
+                    if (!sm.Success || !Regex.IsMatch(u, HostFiles) || !u.EndsWith("/" + nm.Groups[1].Value) || !d.StartsWith("sha256:")) continue;
                     if (best == null || Cmp(nm.Groups[2].Value, best.Version) > 0)
                         best = new Release { Version = nm.Groups[2].Value, Url = u, Name = nm.Groups[1].Value, Sha = d.Substring(7).ToLowerInvariant(), Size = long.Parse(sm.Groups[1].Value) };
                 }

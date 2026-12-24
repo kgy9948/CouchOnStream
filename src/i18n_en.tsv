@@ -1,4 +1,4 @@
-# PlayNow Stream 영어 표 (한국어 → English)
+# CouchOn Stream 영어 표 (한국어 → English)
 AYN Odin 2 · Retroid Pocket 5 · 1080p 기기	AYN Odin 2 · Retroid Pocket 5 · 1080p devices
 Steam Deck · 16:10 기기	Steam Deck · 16:10 devices
 AYN Odin 2 Mini · 720p 기기	AYN Odin 2 Mini · 720p devices
@@ -33,7 +33,7 @@ PC 명령 실행	Run PC commands
 처음 설정	First-time setup
 시작하기	Get started
 처음 설정 다시	Run first-time setup again
-켜면 이 PC 가 공개 중계 서버(MQTT)를 통해 연결 코드를 가진 기기의 접속 요청을 받고, 암호화된 P2P 터널로 PlayNow Host 의 스트리밍 포트(짝짓기 · 정보 · RTSP · 영상 · 소리 · 조작)를 인터넷 너머로 이어 줍니다. 공유기 포트는 열지 않지만, 연결 코드가 새면 누구나 Host 에 접속을 시도할 수 있게 됩니다 (짝짓기 PIN · 짝지은 기기만 들어오는 것은 그대로). 코드는 짝지은 내 기기에만 주고, 샜다면 '새 코드' 로 바꾸세요. 중계 서버는 봉한(암호화한) 신호만 전달하고 화면 · 입력은 보지 못합니다.	When on, this PC takes connection requests from devices that have the connection code through a public signalling server (MQTT) and carries PlayNow Host's streaming ports (pairing, info, RTSP, video, sound, controls) over the internet in an encrypted P2P tunnel. No router ports are opened, but if the code leaks anyone can try to reach the Host (pairing PIN and paired-devices-only still apply). Give the code only to your own paired devices; if it leaks, make a new code. The signalling server only passes sealed (encrypted) messages and never sees the screen or input.
+켜면 이 PC 가 공개 중계 서버(MQTT)를 통해 연결 코드를 가진 기기의 접속 요청을 받고, 암호화된 P2P 터널로 StreamOn 의 스트리밍 포트(짝짓기 · 정보 · RTSP · 영상 · 소리 · 조작)를 인터넷 너머로 이어 줍니다. 공유기 포트는 열지 않지만, 연결 코드가 새면 누구나 Host 에 접속을 시도할 수 있게 됩니다 (짝짓기 PIN · 짝지은 기기만 들어오는 것은 그대로). 코드는 짝지은 내 기기에만 주고, 샜다면 '새 코드' 로 바꾸세요. 중계 서버는 봉한(암호화한) 신호만 전달하고 화면 · 입력은 보지 못합니다.	When on, this PC takes connection requests from devices that have the connection code through a public signalling server (MQTT) and carries StreamOn's streaming ports (pairing, info, RTSP, video, sound, controls) over the internet in an encrypted P2P tunnel. No router ports are opened, but if the code leaks anyone can try to reach the Host (pairing PIN and paired-devices-only still apply). Give the code only to your own paired devices; if it leaks, make a new code. The signalling server only passes sealed (encrypted) messages and never sees the screen or input.
 꺼짐	Off
 시작하는 중…	Starting…
 기기 {0}대 연결됨	{0} device(s) connected
@@ -71,8 +71,8 @@ P2P 끔	P2P off
 해제	Unpair
 {0} 의 연결을 지웁니다. 다시 쓰려면 PIN 으로 연결해야 합니다.	Removes {0}'s pairing. It will need a PIN to connect again.
 관리자 확인을 하지 않아 설치하지 않았습니다	Not installed: the admin prompt wasn't accepted
-켜면 PlayNow Host 의 스트리밍 포트(47984 · 47989 · 47998~48000 · 48010)가 인터넷 쪽에 열립니다. 밖에서도 연결할 수 있지만, 누구나 이 PC 에 접속을 시도할 수 있게 됩니다. 연결하려면 여전히 PIN 으로 짝지어야 하고, 짝지은 기기만 들어올 수 있습니다. 설정을 바꾸면 PlayNow Host 가 다시 시작되어 지금 스트리밍이 끊깁니다.	When on, PlayNow Host's streaming ports (47984 · 47989 · 47998–48000 · 48010) are opened to the internet. You can connect from outside, but anyone can then try to connect to this PC. Connecting still needs pairing with a PIN, and only paired devices get in. Changing this restarts PlayNow Host, which ends a stream in progress.
-PlayNow Host 가 설치되어 있지 않습니다	PlayNow Host is not installed
+켜면 StreamOn 의 스트리밍 포트(47984 · 47989 · 47998~48000 · 48010)가 인터넷 쪽에 열립니다. 밖에서도 연결할 수 있지만, 누구나 이 PC 에 접속을 시도할 수 있게 됩니다. 연결하려면 여전히 PIN 으로 짝지어야 하고, 짝지은 기기만 들어올 수 있습니다. 설정을 바꾸면 StreamOn 이 다시 시작되어 지금 스트리밍이 끊깁니다.	When on, StreamOn's streaming ports (47984 · 47989 · 47998–48000 · 48010) are opened to the internet. You can connect from outside, but anyone can then try to connect to this PC. Connecting still needs pairing with a PIN, and only paired devices get in. Changing this restarts StreamOn, which ends a stream in progress.
+StreamOn 이 설치되어 있지 않습니다	StreamOn is not installed
 관리자 권한을 허용해야 바꿀 수 있습니다	Administrator rights are needed to change this
 바꾸지 못했습니다. 로그를 확인하세요	Could not change it. Check the log
 공유기 확인 중…	Checking the router…
@@ -81,10 +81,10 @@ PlayNow Host 가 설치되어 있지 않습니다	PlayNow Host is not installed
 바깥 IP {0}	External IP {0}
 바깥 IP 모름	External IP unknown
 열린 Host 포트 {0}개	{0} Host port(s) open
-화면 받기 프로그램(viewer 폴더)이 없습니다. PlayNow Stream 을 다시 설치하세요.	The viewer (viewer folder) is missing. Please reinstall PlayNow Stream.
+화면 받기 프로그램(viewer 폴더)이 없습니다. CouchOn Stream 을 다시 설치하세요.	The viewer (viewer folder) is missing. Please reinstall CouchOn Stream.
 응답이 없습니다	No response
 PIN 은 숫자 4자리입니다	The PIN is 4 digits
-PlayNow Host 가 꺼져 있거나 오래된 버전입니다	PlayNow Host is off or too old
+StreamOn 이 꺼져 있거나 오래된 버전입니다	StreamOn is off or too old
 PIN 이 맞지 않거나 연결 요청이 끝났습니다	The PIN is wrong or the request has ended
 접속	Connect
 앱 · 게임	Apps and games
@@ -105,23 +105,23 @@ PIN 연결	Pair (PIN)
 {0} 에 접속	Connect to {0}
 알림 영역에서 계속 기다립니다. 기기가 연결을 요청하면 PIN 창을 띄웁니다.	Still running in the notification area. The PIN window opens when a device asks to pair.
 다른 PC 에 접속해 있습니다. 끝낸 뒤 업데이트하세요.	You are connected to another PC. Finish first, then update.
-다른 PC 의 게임과 화면을 여기서 씁니다. 그 PC 에 PlayNow Stream(또는 PlayNow Host · Sunshine · Apollo)이 있으면 됩니다.	Play another PC's games here. That PC needs PlayNow Stream (or PlayNow Host, Sunshine or Apollo).
+다른 PC 의 게임과 화면을 여기서 씁니다. 그 PC 에 CouchOn Stream(또는 StreamOn · Sunshine · Apollo)이 있으면 됩니다.	Play another PC's games here. That PC needs CouchOn Stream (or StreamOn, Sunshine or Apollo).
 PC 추가	Add a PC
 같은 네트워크에서 찾는 중…	Searching this network…
 PC {0}대를 새로 찾았습니다	Found {0} new PC(s)
 새로 찾은 PC 가 없습니다	No new PCs found
 아직 PC 가 없습니다	No PCs yet
-1. 게임이 있는 PC 에 PlayNow Stream 을 설치하고 '이 PC 공유' 를 켜세요.	1. Install PlayNow Stream on the PC with your games and turn on "Share this PC".
+1. 게임이 있는 PC 에 CouchOn Stream 을 설치하고 '이 PC 공유' 를 켜세요.	1. Install CouchOn Stream on the PC with your games and turn on "Share this PC".
 2. 같은 네트워크면 여기에 저절로 나타납니다. 처음 한 번만 PIN 으로 연결합니다.	2. On the same network it shows up here by itself. You pair with a PIN once.
 3. 밖에 있는 PC 는 'PC 추가' 에 그 PC 의 연결 코드를 넣으세요.	3. For a PC somewhere else, enter its connection code under "Add a PC".
-PC 의 주소(예: 192.168.0.10)나 연결 코드를 넣으세요.\n\n연결 코드는 그 PC 의 PlayNow Stream › 이 PC 공유 › 밖에서 연결 에 있습니다.	Enter the PC's address (e.g. 192.168.0.10) or its connection code.\n\nThe code is on that PC under PlayNow Stream › Share this PC › Connect from outside.
+PC 의 주소(예: 192.168.0.10)나 연결 코드를 넣으세요.\n\n연결 코드는 그 PC 의 CouchOn Stream › 이 PC 공유 › 밖에서 연결 에 있습니다.	Enter the PC's address (e.g. 192.168.0.10) or its connection code.\n\nThe code is on that PC under CouchOn Stream › Share this PC › Connect from outside.
 추가했습니다: {0}	Added: {0}
 앱 · 게임 고르기	Choose an app or game
 실행 중인 앱 끝내기	Quit the running app
 {0} 에서 실행 중인 {1} 을(를) 끝냅니다. 저장하지 않은 내용은 사라집니다.	This quits {1} on {0}. Anything unsaved is lost.
 켜기 (Wake-on-LAN)	Turn on (Wake-on-LAN)
 가상 화면으로 접속	Use a virtual display
-그 PC 의 모니터 대신 이 화면에 맞춘 가상 모니터를 만들어 씁니다 (PlayNow Host · Apollo)	Creates a virtual monitor that fits this screen instead of using that PC's monitor (PlayNow Host, Apollo)
+그 PC 의 모니터 대신 이 화면에 맞춘 가상 모니터를 만들어 씁니다 (StreamOn · Apollo)	Creates a virtual monitor that fits this screen instead of using that PC's monitor (StreamOn, Apollo)
 그 PC 의 글자 크기	Text size on that PC
 밖에서 연결할 코드…	Code for connecting from outside…
 이 PC 를 부를 이름	Name for this PC
@@ -146,12 +146,12 @@ PC 의 주소(예: 192.168.0.10)나 연결 코드를 넣으세요.\n\n연결 코
 {0} 켜는 중	Turning on {0}
 깨우는 신호를 보내고 켜지기를 기다립니다. 그 PC 의 BIOS 와 네트워크 카드에서 Wake-on-LAN 이 켜져 있어야 합니다.	Sent the wake signal, waiting for it to start. Wake-on-LAN must be enabled in that PC's BIOS and network card.
 {0} 와(과) 처음 연결	Pair with {0}
-그 PC 에 이 숫자를 넣으세요. PlayNow Stream 이면 PIN 창이 저절로 뜨고, Sunshine · Apollo 는 웹 설정의 PIN 에 넣습니다.	Enter this number on that PC. PlayNow Stream opens a PIN window by itself; for Sunshine or Apollo use the PIN page of their web settings.
+그 PC 에 이 숫자를 넣으세요. CouchOn Stream 이면 PIN 창이 저절로 뜨고, Sunshine · Apollo 는 웹 설정의 PIN 에 넣습니다.	Enter this number on that PC. CouchOn Stream opens a PIN window by itself; for Sunshine or Apollo use the PIN page of their web settings.
 그 PC 에서 넣기를 기다리는 중…	Waiting for it to be entered on that PC…
 앱 목록을 받지 못했습니다: {0}	Could not get the app list: {0}
 그 PC 의 앱 목록이 비어 있거나, 이 기기에 볼 권한이 없습니다. 그 PC 의 기기 권한을 확인하세요.	That PC's app list is empty, or this device may not see it. Check the device permissions on that PC.
 무엇을 열까요?	What do you want to open?
-이 PC 에서 PlayNow Stream 을 어떻게 쓸까요? 나중에 언제든 바꿀 수 있습니다.	How will you use PlayNow Stream on this PC? You can change this any time.
+이 PC 에서 CouchOn Stream 을 어떻게 쓸까요? 나중에 언제든 바꿀 수 있습니다.	How will you use CouchOn Stream on this PC? You can change this any time.
 건너뛰기	Skip
 다른 PC 의 게임을 여기서 플레이	Play another PC's games here
 이 PC 의 게임을 다른 기기에서 플레이 (공유 프로그램을 설치합니다)	Play this PC's games on other devices (installs the sharing program)
@@ -166,10 +166,10 @@ Windows 를 켜면 알림 영역에서 기다리기 (PIN 요청 · 밖에서 연
 이 기기의 이름	This device's name
 상대 PC 의 기기 목록에 이 이름으로 보입니다 (다음에 PIN 으로 연결할 때부터).	Shown in the other PC's device list (from the next time you pair).
 오픈 소스	Open source
-PlayNow Stream 은 GPL-3.0 입니다	PlayNow Stream is GPL-3.0
+CouchOn Stream 은 GPL-3.0 입니다	CouchOn Stream is GPL-3.0
 화면 받기는 Moonlight, 이 PC 공유는 Sunshine · Apollo 를 바탕으로 만들었습니다. 만든 분들께 감사드립니다.	The viewer is based on Moonlight, and sharing is based on Sunshine and Apollo. Thank you to everyone who made them.
 화면 받기 소스	Viewer source
-PlayNow Host 소스	PlayNow Host source
+StreamOn 소스	StreamOn source
 마지막 접속 기록	Last session log
 아직 접속한 기록이 없습니다	No session log yet
 상대 PC 가 답하지 않습니다. 그 PC 가 켜져 있고 '밖에서 연결'이 켜져 있는지 확인하세요.	That PC does not answer. Make sure it is on and "Connect from outside" is turned on.
@@ -178,29 +178,29 @@ PlayNow Host 소스	PlayNow Host source
 상대 PC 까지 가는 길을 찾지 못했습니다. 잠시 뒤 다시 해 보세요.	Could not find a path to that PC. Please try again in a moment.
 이 PC 에서 연결 통로를 열지 못했습니다 ({0})	Could not open the connection on this PC ({0})
 중계(TURN) 서버가 없어 양쪽 모두 대칭 NAT(일부 LTE · 회사 · 학교망)이면 연결되지 않습니다. 그럴 땐 Tailscale 을 쓰세요.	There is no relay (TURN) server, so it cannot connect when both sides use symmetric NAT (some LTE, office and school networks). Use Tailscale then.
-PlayNow 가 이미 P2P 를 맡고 있음 (PlayNow 의 코드를 쓰세요)	PlayNow already handles P2P (use the code from PlayNow)
-P2P 가 꺼져 있습니다 (PlayNowStream p2p on)	P2P is off (PlayNowStream p2p on)
+CouchOn 이 이미 P2P 를 맡고 있음 (CouchOn 의 코드를 쓰세요)	CouchOn already handles P2P (use the code from CouchOn)
+P2P 가 꺼져 있습니다 (CouchOnStream p2p on)	P2P is off (CouchOnStream p2p on)
 PIN 이 맞지 않습니다. 다시 해 보세요.	Wrong PIN. Please try again.
 그 PC 가 다른 기기와 연결하는 중입니다. 잠시 뒤 다시 해 보세요.	That PC is pairing with another device. Try again in a moment.
 연결하지 못했습니다. PIN 을 확인하고 다시 해 보세요.	Pairing failed. Check the PIN and try again.
-게임 스트리밍만 하는 PlayNow — 이 PC 를 다른 기기로 보내고, 다른 PC 의 게임을 여기서 플레이	PlayNow for game streaming only: stream this PC to other devices, or play another PC's games here
-PC 이름이나 주소를 주세요 (목록: PlayNowStream list)	Give a PC name or address (see: PlayNowStream list)
+게임 스트리밍만 하는 CouchOn — 이 PC 를 다른 기기로 보내고, 다른 PC 의 게임을 여기서 플레이	CouchOn for game streaming only: stream this PC to other devices, or play another PC's games here
+PC 이름이나 주소를 주세요 (목록: CouchOnStream list)	Give a PC name or address (see: CouchOnStream list)
 목록에 없는 PC 입니다: {0}	Not in the list: {0}
 목록에 없는 PC 입니다	Not in the list
-저장한 PC 가 없습니다. PlayNowStream add <주소> 또는 list --find	No saved PCs. PlayNowStream add <address> or list --find
+저장한 PC 가 없습니다. CouchOnStream add <주소> 또는 list --find	No saved PCs. CouchOnStream add <address> or list --find
 이름	Name
 주소	Address
 연결됨	Paired
 PIN 필요	Needs PIN
-PlayNowStream add <주소[:포트] | 연결 코드>	PlayNowStream add <address[:port] | connection code>
+CouchOnStream add <주소[:포트] | 연결 코드>	CouchOnStream add <address[:port] | connection code>
 이미 연결된 PC 입니다	Already paired
 그 PC 에 이 PIN 을 넣으세요: {0}	Enter this PIN on that PC: {0}
 연결했습니다	Paired
-먼저 PIN 으로 연결하세요: PlayNowStream pair <PC>	Pair first: PlayNowStream pair <PC>
-그 이름의 앱이 없습니다 (PlayNowStream apps <PC>)	No app with that name (PlayNowStream apps <PC>)
+먼저 PIN 으로 연결하세요: CouchOnStream pair <PC>	Pair first: CouchOnStream pair <PC>
+그 이름의 앱이 없습니다 (CouchOnStream apps <PC>)	No app with that name (CouchOnStream apps <PC>)
 깨우는 신호를 보냈습니다	Wake signal sent
-이 PC 는 아직 공유하지 않습니다 (PlayNow Host 없음)	This PC is not shared yet (no PlayNow Host)
-PlayNowStream pin <4자리>	PlayNowStream pin <4 digits>
+이 PC 는 아직 공유하지 않습니다 (StreamOn 없음)	This PC is not shared yet (no StreamOn)
+CouchOnStream pin <4자리>	CouchOnStream pin <4 digits>
 기기를 연결했습니다	Device paired
 저장한 PC 와 상태 (--find: 같은 망에서 새로 찾기)	Saved PCs and their state (--find: search this network)
 PC 추가 (밖에 있는 PC 는 연결 코드로)	Add a PC (use the connection code for a PC elsewhere)
@@ -210,12 +210,12 @@ PC 추가 (밖에 있는 PC 는 연결 코드로)	Add a PC (use the connection c
 이 PC 공유 상태	Sharing state of this PC
 이 PC 에 연결하려는 기기의 PIN 넣기	Enter the PIN of a device that wants to pair with this PC
 밖에서 연결 (연결 코드)	Connect from outside (connection code)
-해상도 (PlayNow Host 가 접속 때 씀)	Resolution (used by PlayNow Host when a device connects)
+해상도 (StreamOn 이 접속 때 씀)	Resolution (used by StreamOn when a device connects)
 켜짐 · PIN 연결 필요	On, needs pairing
 꺼져 있거나 닿지 않음	Off or out of reach
 이 코드의 PC 를 찾지 못했습니다. 그 PC 에서 '밖에서 연결'이 켜져 있는지, 코드가 맞는지 확인하세요.	No PC found for this code. Check the code and that "Connect from outside" is on there.
 주소나 연결 코드가 맞지 않습니다	That is not a valid address or connection code
-{0} 에서 PlayNow Stream · Sunshine · Apollo 를 찾지 못했습니다. 그 PC 가 켜져 있고 공유가 켜져 있는지 확인하세요.	No PlayNow Stream, Sunshine or Apollo at {0}. Make sure that PC is on and sharing.
+{0} 에서 CouchOn Stream · Sunshine · Apollo 를 찾지 못했습니다. 그 PC 가 켜져 있고 공유가 켜져 있는지 확인하세요.	No CouchOn Stream, Sunshine or Apollo at {0}. Make sure that PC is on and sharing.
 다른 PC 에 접속할 때 쓰는 설정입니다. 다음 접속부터 바뀝니다.	Used when you connect to another PC. Changes apply from the next connection.
 빠른 설정	Quick settings
 이 화면에 맞춤	Match this screen
@@ -256,7 +256,7 @@ Windows 키 · Alt+Tab	Windows key, Alt+Tab
 휠 방향 뒤집기	Reverse the scroll wheel
 터치 화면을 트랙패드처럼 쓰기	Use the touch screen as a trackpad
 복사한 글을 두 PC 에서 함께 쓰기	Share copied text between both PCs
-접속 창으로 들어갈 때 이 PC 의 글을 보내고, 나올 때 그 PC 의 글을 가져옵니다. 암호 관리자가 표시한 글은 보내지 않습니다. PlayNow Host · Apollo 에서, 클립보드를 허락한 기기만 됩니다.	Your copied text is sent when you enter the stream window, and that PC's text is fetched when you leave. Text marked by password managers is not sent. Works with PlayNow Host and Apollo, for devices allowed to use the clipboard.
+접속 창으로 들어갈 때 이 PC 의 글을 보내고, 나올 때 그 PC 의 글을 가져옵니다. 암호 관리자가 표시한 글은 보내지 않습니다. StreamOn · Apollo 에서, 클립보드를 허락한 기기만 됩니다.	Your copied text is sent when you enter the stream window, and that PC's text is fetched when you leave. Text marked by password managers is not sent. Works with StreamOn and Apollo, for devices allowed to use the clipboard.
 게임패드	Gamepad
 게임패드 여러 개 쓰기	Use several gamepads
 A/B · X/Y 바꾸기 (닌텐도 배치)	Swap A/B and X/Y (Nintendo layout)
@@ -272,17 +272,17 @@ A/B · X/Y 바꾸기 (닌텐도 배치)	Swap A/B and X/Y (Nintendo layout)
 속도 · 지연 표시 (게임패드: Select + LB + RB + X)	Show speed and latency (gamepad: Select + LB + RB + X)
 게임용 ↔ 작업용 마우스	Game ↔ work mouse
 이 PC 에 복사한 글을 그 PC 에 입력	Type this PC's copied text on that PC
-이 PC 의 게임과 화면을 휴대폰 · 태블릿 · 다른 PC 에서 씁니다. PlayNow Stream · PlayNow · Moonlight · Artemis 앱으로 접속할 수 있습니다.	Use this PC's games and screen from a phone, tablet or another PC, with PlayNow Stream, PlayNow, Moonlight or Artemis.
+이 PC 의 게임과 화면을 휴대폰 · 태블릿 · 다른 PC 에서 씁니다. CouchOn Stream · CouchOn · Moonlight · Artemis 앱으로 접속할 수 있습니다.	Use this PC's games and screen from a phone, tablet or another PC, with CouchOn Stream, CouchOn, Moonlight or Artemis.
 공유 상태	Sharing
 아직 이 PC 는 공유하지 않습니다.	This PC is not shared yet.
 이 PC 공유 시작	Start sharing this PC
-공유 프로그램(PlayNow Host)을 이 앱 폴더에 설치합니다. PC 를 켜면 로그인 전에도 접속할 수 있고, 연결은 PIN 으로 허락한 기기만 됩니다.	Installs the sharing program (PlayNow Host) in this app's folder. You can connect as soon as the PC is on, even before signing in, and only devices you allowed with a PIN can connect.
+공유 프로그램(StreamOn)을 이 앱 폴더에 설치합니다. PC 를 켜면 로그인 전에도 접속할 수 있고, 연결은 PIN 으로 허락한 기기만 됩니다.	Installs the sharing program (StreamOn) in this app's folder. You can connect as soon as the PC is on, even before signing in, and only devices you allowed with a PIN can connect.
 다른 기기가 이 PC 를 쓰는 중	A device is using this PC
 기기가 연결됨	A device is connected
 켜짐 · 연결을 기다리는 중	On, waiting for a device
 접속할 기기에서 이 PC 를 고르면 숫자 4자리가 나옵니다. 그때 이 PC 에 PIN 창이 저절로 뜹니다.	Pick this PC on your device and it shows 4 digits. The PIN window then opens here by itself.
 이 PC 의 이름	This PC's name
-PlayNow 와 함께 설치된 PlayNow Host 를 같이 씁니다. 삭제는 PlayNow 에서 하세요.	Uses the PlayNow Host installed with PlayNow. Remove it from PlayNow.
+CouchOn 과 함께 설치된 StreamOn 을 같이 씁니다. 삭제는 CouchOn 에서 하세요.	Uses the StreamOn installed with CouchOn. Remove it from CouchOn.
 이 PC 에 접속할 수 있게 허락한 기기와 할 수 있는 일	Devices allowed to connect, and what they may do
 집 밖에서도 공유기 설정 없이 이 PC 에 직접 연결 (P2P, 암호화)	Connect directly from anywhere without touching the router (P2P, encrypted)
 밖에서 연결 켜기	Allow connections from outside
@@ -290,13 +290,13 @@ PlayNow 와 함께 설치된 PlayNow Host 를 같이 씁니다. 삭제는 PlayNo
 복사했습니다	Copied
 QR 보기	Show QR
 새 코드를 만들면 예전 코드를 가진 기기는 밖에서 연결할 수 없습니다.	With a new code, devices that have the old one can no longer connect from outside.
-PlayNow Stream 이 켜져 있는 동안(알림 영역 포함) 동작합니다. 코드는 내 기기에만 넣으세요.	Works while PlayNow Stream is running (also in the notification area). Enter the code only on your own devices.
+CouchOn Stream 이 켜져 있는 동안(알림 영역 포함) 동작합니다. 코드는 내 기기에만 넣으세요.	Works while CouchOn Stream is running (also in the notification area). Enter the code only on your own devices.
 Windows 를 켜면 자동으로 기다리기	Start waiting when Windows starts
 접속했을 때	While a device is connected
 이 PC 의 해상도를 접속한 기기에 맞추고, 끝나면 되돌리기	Match this PC's resolution to the device and restore it afterwards
 공유 프로그램에 적용하지 못했습니다	The sharing program did not accept the change
 소리가 나는 곳	Play sound on
-공유 프로그램 (PlayNow Host)	Sharing program (PlayNow Host)
+공유 프로그램 (StreamOn)	Sharing program (StreamOn)
 버전	Version
 업데이트 확인	Check for updates
 v{0} 설치	Install v{0}
@@ -318,10 +318,10 @@ v{0} 설치	Install v{0}
 이 기기가 할 수 있는 일	What this device may do
 저장	Save
 QR 코드	QR code
-휴대폰의 카메라 앱으로 이 코드를 비추고 링크를 열면 PlayNow Stream 에 이 PC 가 추가됩니다. 이 코드를 가진 사람은 이 PC 에 연결을 시도할 수 있으니 다른 사람에게 보여 주지 마세요.	Point your phone's camera app at this code and open the link to add this PC to PlayNow Stream. Anyone with this code can try to connect to this PC, so do not show it to others.
+휴대폰의 카메라 앱으로 이 코드를 비추고 링크를 열면 CouchOn Stream 에 이 PC 가 추가됩니다. 이 코드를 가진 사람은 이 PC 에 연결을 시도할 수 있으니 다른 사람에게 보여 주지 마세요.	Point your phone's camera app at this code and open the link to add this PC to CouchOn Stream. Anyone with this code can try to connect to this PC, so do not show it to others.
 접속하려는 기기에 보이는 숫자 4자리를 넣으세요. 내가 연결하려는 기기가 아니면 취소하세요.	Enter the 4 digits shown on the device. Cancel if it is not your device.
 기기 연결	Pair a device
-공유 프로그램 PlayNow Host 를 받아 {0} 에 설치합니다. 자동 시작 서비스, 방화벽 허용, 가상 게임패드 드라이버(ViGEmBus)까지 함께 설치하며 관리자 권한을 한 번 묻습니다.	Downloads the sharing program PlayNow Host and installs it to {0}, with an automatic-start service, a firewall rule and the virtual gamepad driver (ViGEmBus). Windows asks for administrator rights once.
+공유 프로그램 StreamOn 을 받아 {0} 에 설치합니다. 자동 시작 서비스, 방화벽 허용, 가상 게임패드 드라이버(ViGEmBus)까지 함께 설치하며 관리자 권한을 한 번 묻습니다.	Downloads the sharing program StreamOn and installs it to {0}, with an automatic-start service, a firewall rule and the virtual gamepad driver (ViGEmBus). Windows asks for administrator rights once.
 Sunshine · Apollo 가 켜져 있습니다. 같은 포트를 쓰기 때문에 그 서비스는 멈추고 '수동' 으로 바뀝니다 (지우지 않습니다).	Sunshine or Apollo is running. It uses the same ports, so its service is stopped and set to Manual (it is not removed).
 설치	Install
 이 PC 공유 준비	Getting ready to share this PC
@@ -349,7 +349,7 @@ Sunshine · Apollo 가 켜져 있습니다. 같은 포트를 쓰기 때문에 �
 끔	Off
 연결하기	Pair
 마우스 · 키보드 · 앱 실행까지 모두 허용 (끄면 보기만)	Allow everything: mouse, keyboard, starting apps (off = view only)
-이 기기에는 보기만 허용되어 있습니다. 그 PC 의 PlayNow Stream › 이 PC 공유 › 연결된 기기에서 이 기기를 '모두 허용' 으로 바꿔 주세요.	This device may only view. On that PC, open PlayNow Stream › Share this PC › Paired devices and set this device to "Allow everything".
+이 기기에는 보기만 허용되어 있습니다. 그 PC 의 CouchOn Stream › 이 PC 공유 › 연결된 기기에서 이 기기를 '모두 허용' 으로 바꿔 주세요.	This device may only view. On that PC, open CouchOn Stream › Share this PC › Paired devices and set this device to "Allow everything".
 연결을 도와주는 중계 서버에 닿지 못했습니다: {0}	Could not reach the signalling servers: {0}
 PC 켜기	Turn on
 영상	Picture

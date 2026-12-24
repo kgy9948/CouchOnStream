@@ -41,12 +41,12 @@ namespace PlayNowStream
             }
         }
 
-        public const string Warning = "켜면 PlayNow Host 의 스트리밍 포트(47984 · 47989 · 47998~48000 · 48010)가 인터넷 쪽에 열립니다. 밖에서도 연결할 수 있지만, 누구나 이 PC 에 접속을 시도할 수 있게 됩니다. 연결하려면 여전히 PIN 으로 짝지어야 하고, 짝지은 기기만 들어올 수 있습니다. 설정을 바꾸면 PlayNow Host 가 다시 시작되어 지금 스트리밍이 끊깁니다.";
+        public const string Warning = "켜면 StreamOn 의 스트리밍 포트(47984 · 47989 · 47998~48000 · 48010)가 인터넷 쪽에 열립니다. 밖에서도 연결할 수 있지만, 누구나 이 PC 에 접속을 시도할 수 있게 됩니다. 연결하려면 여전히 PIN 으로 짝지어야 하고, 짝지은 기기만 들어올 수 있습니다. 설정을 바꾸면 StreamOn 이 다시 시작되어 지금 스트리밍이 끊깁니다.";
 
         /// <summary>켜기 · 끄기 (관리자 확인 창 한 번). 오류 문자열 또는 null</summary>
         public static string Set(bool on)
         {
-            if (Conf == null) return T("PlayNow Host 가 설치되어 있지 않습니다");
+            if (Conf == null) return T("StreamOn 이 설치되어 있지 않습니다");
             _onAt = 0; if (On == on) return null;
             if (!Kit.IsAdmin)
             {
@@ -63,7 +63,7 @@ namespace PlayNowStream
         {
             try
             {
-                var c = Conf; if (c == null) return T("PlayNow Host 가 설치되어 있지 않습니다");
+                var c = Conf; if (c == null) return T("StreamOn 이 설치되어 있지 않습니다");
                 var text = File.Exists(c) ? File.ReadAllText(c) : "";
                 var line = "upnp = " + (on ? "enabled" : "disabled");
                 text = Regex.IsMatch(text, @"(?m)^\s*upnp\s*=") ? Regex.Replace(text, @"(?m)^\s*upnp\s*=.*$", line) : text.TrimEnd('\r', '\n') + (text.Length > 0 ? "\n" : "") + line + "\n";
@@ -72,7 +72,7 @@ namespace PlayNowStream
                 Kit.Run("sc.exe", "stop " + HostSetup.Service, 20000);
                 for (int i = 0; i < 40 && Running(); i++) Thread.Sleep(250);
                 Kit.Run("sc.exe", "start " + HostSetup.Service, 20000);
-                Kit.Log("PlayNow Host UPnP → " + (on ? "켬" : "끔"));
+                Kit.Log("StreamOn UPnP → " + (on ? "켬" : "끔"));
                 _st = null; _onAt = 0;
                 return null;
             }
@@ -125,7 +125,7 @@ namespace PlayNowStream
                     {
                         int ext = m.ExternalPort; string proto = m.Protocol, desc = m.Description ?? "", client = m.InternalClient ?? "";
                         if (st.ExternalIp.Length == 0) st.ExternalIp = m.ExternalIPAddress ?? "";
-                        if (desc.IndexOf("Sunshine", StringComparison.OrdinalIgnoreCase) < 0 && desc.IndexOf("PlayNow", StringComparison.OrdinalIgnoreCase) < 0 && Array.IndexOf(HostPorts, ext) < 0) continue;
+                        if (desc.IndexOf("Sunshine", StringComparison.OrdinalIgnoreCase) < 0 && desc.IndexOf("PlayNow", StringComparison.OrdinalIgnoreCase) < 0 && desc.IndexOf("StreamOn", StringComparison.OrdinalIgnoreCase) < 0 && Array.IndexOf(HostPorts, ext) < 0) continue;
                         st.Ports.Add(ext + "/" + proto + " → " + client + (desc.Length > 0 ? " (" + desc + ")" : ""));
                     }
                     catch { }

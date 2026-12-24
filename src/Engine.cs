@@ -67,7 +67,7 @@ namespace PlayNowStream
         public static Task<Reply> Call(string cmd, params object[] kv) => Call(cmd, 20000, kv);
         public static async Task<Reply> Call(string cmd, int timeout, params object[] kv)
         {
-            if (!Present) return new Reply { Code = -2, Error = I18n.T("화면 받기 프로그램(viewer 폴더)이 없습니다. PlayNow Stream 을 다시 설치하세요.") };
+            if (!Present) return new Reply { Code = -2, Error = I18n.T("화면 받기 프로그램(viewer 폴더)이 없습니다. CouchOn Stream 을 다시 설치하세요.") };
             var o = MiniJson.O(kv); int id = Interlocked.Increment(ref _id); o["id"] = (double)id; o["cmd"] = cmd;
             var t = new TaskCompletionSource<Reply>(TaskCreationOptions.RunContinuationsAsynchronously); _wait[id] = t;
             try
@@ -108,7 +108,7 @@ namespace PlayNowStream
             var spec = Path.Combine(Data, "session-" + Guid.NewGuid().ToString("N").Substring(0, 8) + ".json");
             var running = pc.Game != 0 ? pc.Apps.FirstOrDefault(a => a.Id == pc.Game)?.Name ?? "?" : "";
             var o = MiniJson.O("address", address, "port", (double)port, "httpsPort", 0.0, "cert", pc.Cert, "name", pc.Name, "appId", (double)app.Id, "appName", app.Name, "runningName", running,
-                "theme", T_Dark ? "dark" : "light", "clipboard", StreamOptions.Clipboard, "virtualDisplay", pc.VirtualDisplay && pc.CanVirtualDisplay, "scale", (double)pc.Scale, "denied", I18n.T("이 기기에는 보기만 허용되어 있습니다. 그 PC 의 PlayNow Stream › 이 PC 공유 › 연결된 기기에서 이 기기를 '모두 허용' 으로 바꿔 주세요."), "hdr", app.Hdr);
+                "theme", T_Dark ? "dark" : "light", "clipboard", StreamOptions.Clipboard, "virtualDisplay", pc.VirtualDisplay && pc.CanVirtualDisplay, "scale", (double)pc.Scale, "denied", I18n.T("이 기기에는 보기만 허용되어 있습니다. 그 PC 의 CouchOn Stream › 이 PC 공유 › 연결된 기기에서 이 기기를 '모두 허용' 으로 바꿔 주세요."), "hdr", app.Hdr);
             File.WriteAllText(spec, MiniJson.Write(o), new UTF8Encoding(false));
             var si = Info("stream pc app --spec " + Kit.Quote(spec) + " " + StreamOptions.Args(tunnel));
             si.RedirectStandardInput = true;

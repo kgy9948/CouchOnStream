@@ -103,7 +103,7 @@ namespace PlayNowStream
         {
             if (File.Exists(path)) path = Path.GetDirectoryName(path);
             if (!Valid(path)) return false;
-            Kit.Set("host.dir", path); Refresh();
+            Kit.Set("host.dir", path); Refresh(); OldExe.Keep();
             return true;
         }
 
@@ -153,9 +153,9 @@ namespace PlayNowStream
                     src = inner;
                 }
                 // PlayNow 의 Host 가 이미 있으면 그대로 둠 (업데이트는 HostUpdate 가 그 자리에서)
-                if (Shared) { Result("failed", "PlayNow already has its PlayNow Host"); return 1; }
+                if (Shared) { Result("failed", "CouchOn already has its StreamOn"); return 1; }
                 var dst = HomeDir;
-                Result("installing", "stopping the old PlayNow Host");
+                Result("installing", "stopping the old StreamOn");
                 Run("sc.exe", "stop " + Service, 15000);
                 foreach (var p in Process.GetProcessesByName("playnowhost")) using (p) { try { p.Kill(); p.WaitForExit(5000); } catch { } }
                 Directory.CreateDirectory(dst);
@@ -172,8 +172,9 @@ namespace PlayNowStream
                 Result("installing", "service");
                 Run("cmd.exe", "/c " + Kit.Quote(Path.Combine(sc, "install-service.bat")), 60000);
                 Run("sc.exe", "start " + Service, 15000);
-                if (Run("sc.exe", "query " + Service, 10000) != 0) { Result("failed", "the PlayNow Host service could not be installed"); return 1; }
+                if (Run("sc.exe", "query " + Service, 10000) != 0) { Result("failed", "the StreamOn service could not be installed"); return 1; }
                 Kit.Set("host.dir", (string)null); Refresh();
+                OldExe.Keep();
                 Result("done", dst);
                 return 0;
             }
