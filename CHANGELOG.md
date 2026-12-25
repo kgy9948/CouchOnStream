@@ -1,5 +1,13 @@
 # 변경 내역 · Changelog
 
+## 1.1.1 (2026-12-25) — 창 크기와 업데이트 고침 · Window size and update fixes
+- CouchOnStream 창을 최대화 · 최소화했다가 되돌릴 때마다 길어지던 문제를 고쳤습니다
+- 앱 안에서 업데이트하면 지금 쓰는 CouchOnStream 이 그 자리에서 바뀝니다. 모든 사용자용으로 폴더를 직접 골라 설치했을 때 사용자 폴더에 하나 더 깔리고 쓰던 것은 옛 버전으로 남던 문제를 고쳤습니다
+
+---
+- The CouchOnStream window no longer gets taller each time you restore it from maximised or minimised
+- Updating from inside the app now replaces the CouchOnStream you use. If it was installed for all users in a folder of your choice, a second copy went into your user folder and the one in use stayed old
+
 ## 1.1.0 (2026-12-25) — 새 이름 CouchOn Stream · New name: CouchOn Stream
 - **이름이 CouchOn Stream 으로 바뀌었습니다** (옛 이름 PlayNow Stream). 설정과 기록은 그대로 이어집니다. 연결한 PC, 화질 설정, 연결 코드도 그대로입니다.
 - **공유 프로그램 PlayNow Host 의 새 이름은 StreamOn 입니다**. 이미 설치한 Host 는 다시 설치하지 않아도 됩니다. 앱 폴더에 남는 PlayNowStream.exe 는 그 Host 가 부르는 파일이니 지우지 마세요.
