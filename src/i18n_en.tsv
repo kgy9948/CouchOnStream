@@ -353,3 +353,18 @@ Sunshine · Apollo 가 켜져 있습니다. 같은 포트를 쓰기 때문에 �
 연결을 도와주는 중계 서버에 닿지 못했습니다: {0}	Could not reach the signalling servers: {0}
 PC 켜기	Turn on
 영상	Picture
+웹 설정 비밀번호	Web settings password
+비밀번호로 잠겨 있음	Locked with a password
+StreamOn 없음	No StreamOn
+사용자 이름	User name
+비밀번호	Password
+비밀번호 복사	Copy password
+비밀번호 복사하고 열기	Copy password and open
+초기화	Reset
+그대로 두기	Keep it
+설정 페이지	Settings page
+StreamOn 설정 페이지에 아직 비밀번호가 없습니다. 같은 네트워크의 다른 사람이 열 수 있으니 StreamOn 을 켜 두세요. 켜지면 앱이 비밀번호를 정합니다.	The StreamOn settings page has no password yet, so others in the same network could open it. Keep StreamOn running: the app sets a password as soon as it is on.
+StreamOn 설정 페이지에 이 앱이 정하지 않은 비밀번호가 있습니다. 직접 정한 것이 아니라면 초기화하세요.	The StreamOn settings page has a password this app did not set. If it was not you, reset it.
+StreamOn 설정 페이지에 로그인할 때 씁니다. 앱이 임의로 정했고, 이 Windows 사용자만 볼 수 있게 보관합니다.	For signing in to the StreamOn settings page. The app chose it at random and stores it so that only this Windows user can read it.
+이 앱이 정하지 않은 비밀번호입니다. 직접 정했다면 그대로 두세요.	This app did not set this password. If you did, keep it.
+정한 기억이 없으면 초기화하세요. 지금 스트리밍이 끊기고 StreamOn 이 다시 켜지며, 앱이 새 비밀번호를 정합니다. 연결한 기기는 그대로입니다. 초기화한 뒤 '웹에서 설정'의 앱 목록에 모르는 항목이 없는지, 연결된 기기에 모르는 기기가 없는지 확인하세요.	If you do not remember setting one, reset it. Streaming stops, StreamOn restarts and the app sets a new password. Paired devices stay. Afterwards check the app list in the web settings and your paired devices for entries you do not know.

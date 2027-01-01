@@ -158,7 +158,13 @@ namespace PlayNowStream.P2p
                 {
                     using (var mq = await Mqtt.ConnectTo(broker, ct))
                     {
-                        mq.Message += (tp, msg) => { if (tp == topic) { var _ = Task.Run(() => OnOffer(mq, key, topic, msg, ct)); } };
+                        // 봉투는 이 줄에서 바로 열어 봄 (열쇠가 다른 글이 쏟아져도 일이 쌓이지 않음). 열린 것만 몇 개까지 함께 처리
+                        mq.Message += (tp, msg) =>
+                        {
+                            if (tp != topic || msg.Length > 16384) return;
+                            var text = Code.Open(key, msg); if (text == null || !_work.Wait(0)) return;
+                            Task.Run(async () => { try { await OnOffer(mq, key, topic, text, ct); } catch (Exception ex) { Log("P2P 요청: " + ex.Message); } finally { _work.Release(); } });
+                        };
                         await mq.Subscribe(topic, ct);
                         lock (_mqs) _mqs[broker] = mq;
                         Broker = string.Join(" · ", Live.Select(m => new Uri(m.Broker).Host));
@@ -262,9 +268,11 @@ namespace PlayNowStream.P2p
         }
         static long Unix() => (long)(DateTime.UtcNow - new DateTime(1970, 1, 1)).TotalSeconds;
 
-        static async Task OnOffer(Mqtt mq, byte[] key, string topic, string sealedMsg, CancellationToken ct)
+        static readonly SemaphoreSlim _work = new SemaphoreSlim(6, 6);
+        static string Clean(string s) { s = new string((s ?? "").Where(c => !char.IsControl(c)).ToArray()).Trim(); return s.Length > 60 ? s.Substring(0, 60) : s; }
+
+        static async Task OnOffer(Mqtt mq, byte[] key, string topic, string text, CancellationToken ct)
         {
-            var text = Code.Open(key, sealedMsg); if (text == null) return;   // 키가 다르거나 다른 글 → 무시
             object o; try { o = MiniJson.Parse(text); } catch { return; }
             var kind = MiniJson.Str(o, "t"); if (kind != "offer" && kind != "who") return;
             var id = MiniJson.Str(o, "id"); if (string.IsNullOrEmpty(id) || id.Length > 40 || !Regex.IsMatch(id, "^[A-Za-z0-9_-]+$")) return;
@@ -280,8 +288,8 @@ namespace PlayNowStream.P2p
             if (kind == "who") { await Publish(mq, key, topic, ct, id); return; }
             byte[] offerNonce; try { offerNonce = Code.UnB64(MiniJson.Str(o, "n") ?? ""); } catch { return; }
             if (offerNonce.Length != 16) return;
-            var cands = (MiniJson.Arr(MiniJson.Get(o, "c")) ?? new List<object>()).OfType<string>().ToList();
-            var who = MiniJson.Str(o, "name") ?? "";
+            var cands = (MiniJson.Arr(MiniJson.Get(o, "c")) ?? new List<object>()).OfType<string>().Where(x => x.Length <= 64).Take(16).ToList();
+            var who = Clean(MiniJson.Str(o, "name"));
             Log("P2P: 연결 요청 " + id + " (" + who + ") 후보 " + string.Join(" ", cands));
             int bp = BasePort;
             var tcp = new HashSet<int> { bp - 5, bp, bp + 21 };
@@ -295,7 +303,7 @@ namespace PlayNowStream.P2p
                 lock (_tunnels)
                 {
                     _tunnels.RemoveAll(x => x.Dead);
-                    while (_tunnels.Count >= 4) { var old = _tunnels[0]; _tunnels.RemoveAt(0); old.Dispose(); }
+                    while (_tunnels.Count >= 4) { var old = _tunnels.FirstOrDefault(x => x.Path == null) ?? _tunnels[0]; _tunnels.Remove(old); old.Dispose(); }   // 길을 못 찾은 것부터
                     _tunnels.Add(t);
                 }
                 t.Closed += x => { Log("P2P " + x.Id + ": 닫힘 (받음 " + Kit.Size(x.BytesIn) + " · 보냄 " + Kit.Size(x.BytesOut) + ")"); Fire(); };

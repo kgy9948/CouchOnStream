@@ -205,6 +205,7 @@ namespace PlayNowStream
                 File.Delete(zip);
                 var script = Path.Combine(nw, "scripts", "playnow-update.ps1");
                 if (!File.Exists(Path.Combine(nw, "playnowhost.exe")) || !File.Exists(script)) { Result("failed", "the package is incomplete"); return 1; }
+                WebLock.Harden(dir);   // 켜져 있는 동안은 앱이 직접 정함 (WebLock.Start)
                 var p = Process.Start(new ProcessStartInfo("powershell.exe", "-NoProfile -ExecutionPolicy Bypass -File " + Kit.Quote(script)) { UseShellExecute = false, CreateNoWindow = true });
                 p.WaitForExit(240000);
                 var r = File.Exists(Path.Combine(upd, "result.json")) ? File.ReadAllText(Path.Combine(upd, "result.json")) : "";

@@ -65,29 +65,33 @@ namespace PlayNowStream.P2p
             try { await _ws.SendAsync(new ArraySegment<byte>(all), WebSocketMessageType.Binary, true, ct); } finally { _send.Release(); }
         }
 
-        readonly MemoryStream _in = new MemoryStream();
+        // 공개 중계라 누구나 방 주제로 글을 보낼 수 있음: 우리 글(몇 KB)보다 훨씬 긴 것은 담지 않고 흘려보냄
+        public const int MaxBody = 32768;
+        byte[] _in = new byte[8192]; int _have; long _skip;
         async Task<Tuple<int, byte[]>> Read(CancellationToken ct)
         {
-            var buf = new byte[8192];
             while (true)
             {
-                var a = _in.ToArray();
-                if (a.Length >= 2)
+                if (_have >= 2)
                 {
-                    int mul = 1, len = 0, i = 1; byte d; bool ok = true;
-                    do { if (i >= a.Length) { ok = false; break; } d = a[i++]; len += (d & 127) * mul; mul *= 128; } while ((d & 128) != 0);
-                    if (ok && a.Length >= i + len)
+                    int mul = 1, len = 0, i = 1; byte d = 128;
+                    while (i < _have && i <= 4 && (d & 128) != 0) { d = _in[i++]; len += (d & 127) * mul; mul *= 128; }
+                    if ((d & 128) != 0) { if (i > 4) throw new WebSocketException("bad length"); }
+                    else if (len > MaxBody) { int cut = Math.Min(_have - i, len); _skip = len - cut; Drop(i + cut); continue; }
+                    else if (_have >= i + len)
                     {
-                        var body = new byte[len]; Buffer.BlockCopy(a, i, body, 0, len);
-                        _in.SetLength(0); _in.Write(a, i + len, a.Length - i - len);
-                        return Tuple.Create(a[0] & 0xF0, body);
+                        var body = new byte[len]; Buffer.BlockCopy(_in, i, body, 0, len); int head = _in[0] & 0xF0;
+                        Drop(i + len); return Tuple.Create(head, body);
                     }
+                    else if (_in.Length < i + len) Array.Resize(ref _in, i + len);
                 }
-                var r = await _ws.ReceiveAsync(new ArraySegment<byte>(buf), ct);
+                int room = _skip > 0 ? (int)Math.Min(_skip, _in.Length) : _in.Length - _have;   // 흘려보내는 동안 _have = 0
+                var r = await _ws.ReceiveAsync(new ArraySegment<byte>(_in, _have, room), ct);
                 if (r.MessageType == WebSocketMessageType.Close) throw new WebSocketException("closed");
-                _in.Write(buf, 0, r.Count);
+                if (_skip > 0) _skip -= r.Count; else _have += r.Count;
             }
         }
+        void Drop(int n) { _have -= n; if (_have > 0) Buffer.BlockCopy(_in, n, _in, 0, _have); }
 
         async Task Loop(CancellationToken ct)
         {
@@ -98,7 +102,8 @@ namespace PlayNowStream.P2p
                     var p = await Read(ct);
                     if (p.Item1 != 0x30) continue;
                     var body = p.Item2;
-                    int tl = (body[0] << 8) | body[1];
+                    if (body.Length < 2) continue;
+                    int tl = (body[0] << 8) | body[1]; if (tl + 2 > body.Length) continue;
                     var topic = Encoding.UTF8.GetString(body, 2, tl);
                     var payload = Encoding.UTF8.GetString(body, 2 + tl, body.Length - 2 - tl);
                     try { Message?.Invoke(topic, payload); } catch { }

@@ -30,10 +30,12 @@ namespace PlayNowStream
             if (Updater.HandleApplyUpdate(args)) return 0;
             // 옛 이름(PlayNowStream.exe)으로 불렸으면 새 exe 로 (이미 설치된 Host 가 부름)
             if (Renamed.Handover(args, Kit.Meta.Name, Kit.Meta.OldNames, out int rc0, args.Length > 0 && args[0] != "--tray")) return rc0;
+            args = WebLock.TakeSeed(args);
             if (args.Length >= 2 && args[0] == "--shot") { DevShot.Run(args, () => { MainForm.Demo(); return new MainForm(); }); return 0; }
             if (args.Length >= 1 && args[0] == "--install-host") return HostSetup.RunElevated(args.Skip(1).FirstOrDefault());
             if (args.Length >= 1 && args[0] == "--uninstall-host") return HostSetup.UninstallElevated();
             if (args.Length >= 1 && args[0] == "--update-host") return HostUpdate.RunElevated(args.Contains("--force"));
+            if (args.Length >= 1 && args[0] == "--host-web-reset") return WebLock.ResetElevated();
             if (args.Length >= 2 && args[0] == "--host-upnp") return Upnp.Elevated(args[1] == "on");
             if (args.Contains("--home")) return 0;   // PlayNow 콘솔 홈은 이 앱에 없음
             if (args.Length > 0 && !args[0].StartsWith("--")) return CliMain(args);

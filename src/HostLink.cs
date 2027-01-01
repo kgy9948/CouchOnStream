@@ -83,6 +83,18 @@ namespace PlayNowStream
 
         public static string ApiCall(string path, string body) => Api(path, body);
 
+        // ── 설정 페이지의 비밀번호 (WebLock) ──
+        /// <summary>설정 페이지 포트에서 듣고 있는지 (이 PC)</summary>
+        public static bool Listening() { try { using (var s = new System.Net.Sockets.Socket(System.Net.Sockets.AddressFamily.InterNetwork, System.Net.Sockets.SocketType.Stream, System.Net.Sockets.ProtocolType.Tcp)) { var r = s.BeginConnect(IPAddress.Loopback, WebPort(), null, null); bool ok = r.AsyncWaitHandle.WaitOne(700) && s.Connected; return ok; } } catch { return false; } }
+        /// <summary>그 포트의 프로그램이 이 StreamOn 인지: 이 PC 의 열쇠 파일을 알아봄 (Sunshine 등 다른 프로그램의 비밀번호를 건드리지 않게)</summary>
+        public static bool Ours() { try { return Listening() && Api("/api/playnow/clients", null).Contains("\"clients\""); } catch { return false; } }
+        /// <summary>아직 비밀번호가 없을 때만 됨 (있으면 Host 가 거절)</summary>
+        public static bool SetWebPassword(string user, string pass)
+        {
+            var j = MiniJson.Write(MiniJson.O("newUsername", user, "newPassword", pass, "confirmNewPassword", pass));
+            return Regex.IsMatch(Api("/api/password", j), "\"status\"\\s*:\\s*true");
+        }
+
         static string Api(string path, string body)
         {
             string token = File.ReadAllText(Path.Combine(Dir, "config", "playnow-local.token")).Trim();
@@ -140,6 +152,7 @@ namespace PlayNowStream
         public static void StartWatch()
         {
             if (_watch != null) return;
+            WebLock.Start();
             _watch = new Timer { Interval = 1500 };
             _watch.Tick += (s, e) =>
             {
@@ -169,7 +182,8 @@ namespace PlayNowStream
         }
 
         /// <summary>Host 의 자세한 설정 (인코더 · 화면 · 오디오 · 네트워크) — 웹 화면</summary>
-        public static void OpenSettings() => Kit.Open("https://localhost:" + WebPort() + "/");
+        public static void OpenSettings(IWin32Window owner = null) { if (WebLock.Login() != null) WebLock.Show(owner); else OpenPage(); }
+        public static void OpenPage() => Kit.Open("https://localhost:" + WebPort() + "/");
 
         // ── 기기 권한 (Host 0.1.5+): 웹 대신 PlayNow 에서 ──
         public class Client { public string Uuid, Name; public uint Perm; }

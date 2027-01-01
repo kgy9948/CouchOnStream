@@ -78,9 +78,11 @@ namespace PlayNowStream
             var up = new TButton("업데이트 확인", BtnKind.Normal, "\uE895"); up.Click += async (s, e) => { if (!_demo) await UpdateHost(up, ver); };
             Row(ad, "버전", L.Row(ver, up));
             if (!_demo && HostUpdate.Found != null) { up.Text = I18n.F("v{0} 설치", HostUpdate.Found.Version); up.Fit(); }
-            var web = new TButton("고급 설정 (인코더 · 화면 · 앱 목록)", BtnKind.Normal, "\uE713") { Enabled = h.running }; web.Click += (s, e) => { if (!_demo) HostLink.OpenSettings(); };
+            var web = new TButton("고급 설정 (인코더 · 화면 · 앱 목록)", BtnKind.Normal, "\uE713") { Enabled = h.running }; web.Click += (s, e) => { if (!_demo) HostLink.OpenSettings(this); };
+            var pw = new TButton("웹 설정 비밀번호", BtnKind.Normal, "\uE72E"); pw.Click += (s, e) => { WebLock.Show(this, _demo); if (!_demo) RefreshPage(); };
             var rm = new TButton("공유 끝내고 지우기", BtnKind.Danger, "\uE74D"); rm.Click += (s, e) => { if (!_demo) RemoveHost(); };
-            Full(ad, shared ? L.Row(web) : L.Row(web, rm)); f.Controls.Add(ad);
+            var wl = L.Text(" ", false, 560); WebLock.Bind(wl, _demo); Row(ad, "설정 페이지", wl);
+            Full(ad, shared ? L.Row(web, pw) : L.Row(web, pw, rm)); f.Controls.Add(ad);
         }
         static string AudioName(string m) => I18n.T(m == "phone" ? "접속한 기기에서만" : m == "pc" ? "이 PC 에서만" : "이 PC 와 접속한 기기 둘 다");
         void Ui(Action a) { try { if (!IsDisposed && IsHandleCreated) BeginInvoke(a); } catch { } }
@@ -178,7 +180,7 @@ namespace PlayNowStream
             HostSetup.Result("", ""); bool done = false;
             Dialogs.Progress(this, I18n.T("이 PC 공유 준비"), async (rep, ct) =>
             {
-                var job = Task.Run(() => Kit.RelaunchElevated("--install-host", true));
+                var job = Task.Run(() => Kit.RelaunchElevated("--install-host" + WebLock.SeedArg(), true));
                 while (!job.IsCompleted)
                 {
                     var r = HostSetup.LastResult(); double k = r.state == "downloading" ? 0.3 : r.state == "installing" ? 0.7 : 0.05;

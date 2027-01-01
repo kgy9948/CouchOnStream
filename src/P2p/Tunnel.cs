@@ -24,7 +24,7 @@ namespace PlayNowStream.P2p
     public sealed class Tunnel : IDisposable
     {
         public const byte PING = 1, PONG = 2, CLOSE = 3, UDP = 0x10, BURST = 0x11, SEG = 0x20, ACK = 0x21, RST = 0x22;
-        const int Mss = 1150, MaxWnd = 256, MaxRecvBuf = 1024;
+        const int Mss = 1150, MaxSeg = 1400, MaxWnd = 256, MaxRecvBuf = 1024;
 
         readonly Socket _sock;
         Gcm _enc, _dec;
@@ -226,14 +226,14 @@ namespace PlayNowStream.P2p
                 }
                 case BURST:
                 {
-                    if (len < 11 || _client) return;
+                    if (len < 11 || _client || Interlocked.CompareExchange(ref _burst, 1, 0) != 0) return;   // 한 번에 하나만
                     int count = (int)Math.Min(U32(f, 1), 200000), size = Math.Max(16, Math.Min(U16(f, 5), 1400)); int pps = (int)Math.Max(1, Math.Min(U32(f, 7), 50000));
-                    new Thread(() => Burst(count, size, pps)) { IsBackground = true, Name = "p2p-burst" }.Start();
+                    new Thread(() => { try { Burst(count, size, pps); } finally { Interlocked.Exchange(ref _burst, 0); } }) { IsBackground = true, Name = "p2p-burst" }.Start();
                     break;
                 }
                 case SEG:
                 {
-                    if (len < 8) return;
+                    if (len < 8 || len > 8 + MaxSeg) return;   // 정해진 것보다 큰 조각으로 메모리를 채우지 못하게
                     int sid = U16(f, 1); uint seq = U32(f, 3); byte flags = f[7];
                     if (!_streams.TryGetValue(sid, out var st))
                     {
@@ -270,8 +270,10 @@ namespace PlayNowStream.P2p
             Send(b, b.Length);
         }
 
+        int _burst;
         void Burst(int count, int size, int pps)
         {
+            count = (int)Math.Min(count, pps * 30L);
             var b = new byte[3 + size]; b[0] = UDP; var sw = Stopwatch.StartNew();
             for (int i = 0; i < count && !Dead; i++)
             {

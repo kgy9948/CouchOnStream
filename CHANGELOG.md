@@ -1,5 +1,17 @@
 # 변경 내역 · Changelog
 
+## 1.1.2 (2027-01-01) — 안전 업데이트 · Security update
+- **안전 업데이트입니다. 꼭 업데이트해 주세요.** 스트리밍 프로그램(StreamOn)의 설정 페이지를 같은 네트워크의 다른 사람이 열 수 있던 문제를 막았습니다. CouchOn Stream 을 한 번 켜면 설정 페이지에 길고 임의로 만든 비밀번호가 정해집니다. 이미 직접 정한 비밀번호는 바꾸지 않습니다
+- **웹 설정 비밀번호**: 이 PC 공유 에서 볼 수 있습니다. 이 Windows 사용자만 읽을 수 있게 보관합니다. 앱이 모르는 비밀번호가 있으면 알려 주고, 직접 정한 것이 아니라면 그 자리에서 초기화할 수 있습니다. 연결한 기기는 그대로입니다
+- 밖에서 연결(P2P): 잘못 만든 요청이나 지나치게 많은 요청에 프로그램이 꺼지거나 느려지지 않게 했습니다
+- 업데이트 파일은 공식 릴리스의 확인 값과 맞을 때만 설치합니다
+
+---
+- **Security update, please install it.** The settings page of the streaming program (StreamOn) could be opened by others in the same network. Start CouchOn Stream once and the page gets a long random password. A password you set yourself is not changed
+- **Web settings password**: shown under Share this PC. It is stored so that only this Windows user can read it. If the page has a password the app does not know, the app tells you, and you can reset it there if it was not you. Paired devices stay
+- Connect from outside (P2P): malformed or excessive requests no longer close or slow down the program
+- Updates are installed only if they match the checksum of the official release
+
 ## 1.1.1 (2026-12-25) — 창 크기와 업데이트 고침 · Window size and update fixes
 - CouchOnStream 창을 최대화 · 최소화했다가 되돌릴 때마다 길어지던 문제를 고쳤습니다
 - 앱 안에서 업데이트하면 지금 쓰는 CouchOnStream 이 그 자리에서 바뀝니다. 모든 사용자용으로 폴더를 직접 골라 설치했을 때 사용자 폴더에 하나 더 깔리고 쓰던 것은 옛 버전으로 남던 문제를 고쳤습니다

@@ -144,6 +144,7 @@ namespace PlayNowStream
         {
             if (_once) return; _once = true;
             HostLink.PinWanted += () => Main?.AskPin();
+            WebLock.Notice += s => _tray?.ShowBalloonTip(6000, "CouchOn Stream", s, ToolTipIcon.Warning);
             HostLink.StartWatch(); HostUpdate.AutoCheck();
             if (P2p.P2pHost.On) P2p.P2pHost.Start();
             int n = 0;

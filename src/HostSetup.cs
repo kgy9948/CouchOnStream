@@ -36,7 +36,7 @@ namespace PlayNowStream
             _found = Locate(); _at = DateTime.Now;
             return _found;
         }
-        public static void Refresh() => _at = DateTime.MinValue;
+        public static void Refresh() { _at = DateTime.MinValue; WebLock.Again(); }
 
         static string Locate()
         {
@@ -123,7 +123,7 @@ namespace PlayNowStream
         {
             // 명령 줄에서 바로 불렸으면 (설치 프로그램 · 스크립트) 한 번 올려서 다시 — 안 그러면 서비스 · 방화벽이 조용히 실패
             if (!IsAdmin())
-                return Kit.RelaunchElevated("--install-host" + (string.IsNullOrEmpty(zipPath) ? "" : " " + Kit.Quote(zipPath)), true) && Run("sc.exe", "query " + Service, 10000) == 0 ? 0 : 1;
+                return Kit.RelaunchElevated("--install-host" + (string.IsNullOrEmpty(zipPath) ? "" : " " + Kit.Quote(zipPath)) + WebLock.SeedArg(), true) && Run("sc.exe", "query " + Service, 10000) == 0 ? 0 : 1;
             var tmp = Path.Combine(Path.GetTempPath(), "PlayNowHost-setup");
             try
             {
@@ -140,7 +140,7 @@ namespace PlayNowStream
                     HostUpdate.Download(rel.Url, zip);
                     string sha;
                     using (var f = File.OpenRead(zip)) using (var h = SHA256.Create()) sha = string.Concat(h.ComputeHash(f).Select(b => b.ToString("x2")));
-                    if ((rel.Size > 0 && new FileInfo(zip).Length != rel.Size) || (rel.Sha.Length > 0 && sha != rel.Sha)) { Result("failed", "the download does not match the release (size or sha256)"); return 1; }
+                    if (new FileInfo(zip).Length != rel.Size || rel.Sha.Length != 64 || sha != rel.Sha) { Result("failed", "the download does not match the release (size or sha256)"); return 1; }
                 }
                 Result("installing", "unpacking");
                 var src = Path.Combine(tmp, "pkg");
@@ -171,6 +171,7 @@ namespace PlayNowStream
                 Run("powershell.exe", "-NoProfile -ExecutionPolicy Bypass -File " + Kit.Quote(Path.Combine(sc, "install-gamepad.ps1")), 180000);
                 Result("installing", "service");
                 Run("cmd.exe", "/c " + Kit.Quote(Path.Combine(sc, "install-service.bat")), 60000);
+                WebLock.Prepare(dst);   // 켜기 전에 설정 페이지를 잠가 둠
                 Run("sc.exe", "start " + Service, 15000);
                 if (Run("sc.exe", "query " + Service, 10000) != 0) { Result("failed", "the StreamOn service could not be installed"); return 1; }
                 Kit.Set("host.dir", (string)null); Refresh();
