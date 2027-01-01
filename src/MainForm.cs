@@ -35,7 +35,7 @@ namespace PlayNowStream
         public readonly Pc Pc; public readonly TButton Go, Apps, More; string _state = "", _route = ""; Color _dot;
         public PcTile(Pc pc)
         {
-            Pc = pc; Size = new Size(T.Dpi(318), T.Dpi(148)); Margin = new Padding(0, 0, T.Dpi(14), T.Dpi(14));
+            Pc = pc; Size = new Size(T.Dpi(I18n.En ? 352 : 318), T.Dpi(148)); Margin = new Padding(0, 0, T.Dpi(14), T.Dpi(14));
             Go = new TButton("접속", BtnKind.Primary, "\uE768"); Apps = new TButton("앱 · 게임", BtnKind.Normal, "\uE7FC"); More = new TButton("", BtnKind.Ghost, "\uE712") { AccessibleName = "더 보기" };
             Controls.Add(Go); Controls.Add(Apps); Controls.Add(More);
             foreach (Control c in Controls) { c.GotFocus += (s, e) => { Sel = true; Invalidate(); }; c.LostFocus += (s, e) => { Sel = false; Invalidate(); }; }
@@ -46,9 +46,10 @@ namespace PlayNowStream
             var t = T.Cur; var p = Pc;
             string st = PcText.State(p), rt = p.Game != 0 && p.RunningApp.Length > 0 ? I18n.F("실행 중: {0}", p.RunningApp) : PcText.Route(p);
             var ses = Engine.Sessions.FirstOrDefault(s => s.Pc == p); if (ses != null) rt = ses.Connected ? I18n.F("접속 중: {0}", ses.App) : I18n.T("접속하는 중…");
+            int again = ses == null ? Again.Trying(p) : 0; if (again > 0) rt = I18n.F("다시 잇는 중… {0}/{1}", again, Again.Waits.Length);
             var dot = p.State == PcState.Online ? t.Good : p.State == PcState.Outside ? t.Accent : p.State == PcState.Unknown ? t.SubText : t.Border;
-            Go.Text = I18n.T(ses != null ? "끊기" : p.State == PcState.Offline ? "PC 켜기" : p.State == PcState.Online && !p.Paired ? "PIN 연결" : p.Game != 0 ? "이어서" : "접속");
-            Go.Enabled = p.State != PcState.Offline || p.Mac.Length > 0;
+            Go.Text = I18n.T(again > 0 ? "그만" : ses != null ? "끊기" : p.State == PcState.Offline ? "PC 켜기" : p.State == PcState.Online && !p.Paired ? "PIN 연결" : p.Game != 0 ? "이어서" : "접속");
+            Go.Enabled = again > 0 || p.State != PcState.Offline || p.Mac.Length > 0;
             Apps.Enabled = p.Paired && p.State != PcState.Offline && ses == null;
             if (st != _state || rt != _route || dot != _dot) { _state = st; _route = rt; _dot = dot; Invalidate(); }
             PerformLayout();
@@ -145,6 +146,7 @@ namespace PlayNowStream
             if (_once) return; _once = true;
             HostLink.PinWanted += () => Main?.AskPin();
             WebLock.Notice += s => _tray?.ShowBalloonTip(6000, "CouchOn Stream", s, ToolTipIcon.Warning);
+            Again.Notice += (p, s) => _tray?.ShowBalloonTip(3000, p.Name, s, ToolTipIcon.None); Guests.Start();
             HostLink.StartWatch(); HostUpdate.AutoCheck();
             if (P2p.P2pHost.On) P2p.P2pHost.Start();
             int n = 0;
@@ -250,7 +252,7 @@ namespace PlayNowStream
         PcTile MakeTile(Pc p)
         {
             var t = new PcTile(p);
-            t.Go.Click += (s, e) => { var ses = Engine.Sessions.FirstOrDefault(x => x.Pc == p); if (ses != null) ses.Close(); else if (!_demo) Connect(p, null); };
+            t.Go.Click += (s, e) => { var ses = Engine.Sessions.FirstOrDefault(x => x.Pc == p); bool again = Again.Trying(p) > 0; if (!_demo) Again.Forget(p); if (ses != null) ses.Close(); else if (again) Pcs.Fire(); else if (!_demo) Connect(p, null); };
             t.Apps.Click += (s, e) => PickApp(p);
             t.More.Click += (s, e) => PcMenu(p).Show(t.More, new Point(0, t.More.Height));
             return t;
@@ -285,6 +287,10 @@ namespace PlayNowStream
             I("가상 화면으로 접속", () => { p.VirtualDisplay = !p.VirtualDisplay; Pcs.Save(); }, p.CanVirtualDisplay || p.VirtualDisplay, p.VirtualDisplay).ToolTipText = I18n.T("그 PC 의 모니터 대신 이 화면에 맞춘 가상 모니터를 만들어 씁니다 (StreamOn · Apollo)");
             var sc = new ToolStripMenuItem(I18n.T("그 PC 의 글자 크기")) { Enabled = p.VirtualDisplay }; foreach (var v in new[] { 100, 125, 150, 175, 200 }) { int k = v; var i = new ToolStripMenuItem(v + "%") { Checked = p.Scale == v }; i.Click += (s, e) => { p.Scale = k; Pcs.Save(); }; sc.DropDownItems.Add(i); }
             m.Items.Add(sc);
+            var ql = new ToolStripMenuItem(I18n.T("이 PC 의 화질"));
+            foreach (var x in new[] { (id: "", ko: "공통 설정") }.Concat(StreamOptions.Presets)) { var y = x; var i = new ToolStripMenuItem(I18n.T(x.ko)) { Checked = p.Preset == x.id }; i.Click += (s, e) => { if (!_demo) { p.Preset = y.id; Pcs.Save(); } }; ql.DropDownItems.Add(i); }
+            m.Items.Add(ql);
+            I("길 재 보기", () => Measure(p), p.State == PcState.Online);
             I("밖에서 연결할 코드…", () => EditCode(p));
             m.Items.Add(new ToolStripSeparator());
             I("이름 바꾸기", () => { var n = Dialogs.Input(this, I18n.T("이 PC 를 부를 이름"), p.Name); if (!string.IsNullOrWhiteSpace(n)) { p.Name = n.Trim(); Pcs.Save(); Pcs.Fire(); _grid?.Controls.OfType<PcTile>().FirstOrDefault(t => t.Pc == p)?.Invalidate(); } });
@@ -301,6 +307,15 @@ namespace PlayNowStream
             if (c == null) { Dialogs.Error(this, I18n.T("연결 코드가 맞지 않습니다")); return; }
             if (p.Code.Length > 0) P2p.P2pClient.Close(p.Code);
             p.Code = c; p.PresenceAt = DateTime.MinValue; Pcs.Save(); var _ = Pcs.Check(p);
+        }
+        /// <summary>왕복 시간 · 흔들림을 재고 어울리는 빠른 설정을 권함</summary>
+        void Measure(Pc p)
+        {
+            PathCheck.Result r = null;
+            Dialogs.Progress(this, I18n.F("{0} 까지 재는 중", p.Name), async (rep, ct) => { try { r = await PathCheck.Run(p, x => rep(x, I18n.T("신호를 30번 주고받습니다")), ct); } catch (OperationCanceledException) { } });
+            if (r == null) return; if (!r.Ok) { Dialogs.Error(this, PathCheck.Text(r)); return; }
+            var name = I18n.T(StreamOptions.Presets.First(x => x.id == r.Preset).ko);
+            if (Dialogs.Confirm(this, PathCheck.Text(r) + "\n\n" + I18n.F("이 길에는 '{0}' 이(가) 어울립니다. 이 PC 에 접속할 때만 쓸까요? 속도는 재지 않았으니 화면이 끊기면 '데이터 절약' 으로 바꾸세요.", name), I18n.F("'{0}' 쓰기", name), "그대로 두기", false, p.Name)) { p.Preset = r.Preset; Pcs.Save(); }
         }
         void Details(Pc p)
         {
@@ -362,7 +377,7 @@ namespace PlayNowStream
                 if (p.Apps.Count == 0) { var err = await Pcs.LoadApps(p); if (err != null) { Dialogs.Error(this, I18n.F("앱 목록을 받지 못했습니다: {0}", err)); return; } }
                 app = app ?? (p.Game != 0 ? p.Apps.FirstOrDefault(a => a.Id == p.Game) : null) ?? Pcs.DesktopApp(p);
                 if (app == null) { Dialogs.Error(this, I18n.T("그 PC 의 앱 목록이 비어 있거나, 이 기기에 볼 권한이 없습니다. 그 PC 의 기기 권한을 확인하세요.")); return; }
-                p.LastApp = app.Name; Pcs.Save();
+                p.LastApp = app.Name; Pcs.Save(); Again.Forget(p);
                 Engine.Start(p, app, p.Active, p.ActivePort, p.ViaTunnel);
             }
             catch (Exception ex) { Kit.Log("접속 실패: " + ex); Dialogs.Error(this, ex.GetBaseException().Message); }

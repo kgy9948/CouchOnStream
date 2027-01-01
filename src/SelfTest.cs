@@ -63,6 +63,7 @@ namespace PlayNowStream
             Is("mdns", f.Count == 1 && f[0].Name == "거실A" && f[0].Port == 57989 && f[0].Address == "192.168.0.9");
             Is("mdns junk", Discovery.Parse(Enumerable.Repeat((byte)0xC0, 300).ToArray(), 300, IPAddress.Loopback).Count == 0);
 
+            if (Kit.Portable) NewTests.Run(Is);   // 설정을 잠깐 바꿔 보므로 설치본에서는 건너뜀
             Tunnel();
             Console.WriteLine($"{_ok} OK, {_bad} FAIL");
             return _bad == 0 ? 0 : 1;

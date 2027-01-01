@@ -17,7 +17,7 @@ namespace PlayNowStream
 
     public sealed class Pc
     {
-        public string Uuid = "", Name = "", Address = "", Mac = "", Cert = "", Code = "", Kind = "", LastApp = "";
+        public string Uuid = "", Name = "", Address = "", Mac = "", Cert = "", Code = "", Kind = "", LastApp = "", Preset = "";   // Preset: 이 PC 에만 쓰는 빠른 설정 ("" = 공통 설정)
         public int Port = 47989, HttpsPort, Scale = 100;
         public bool VirtualDisplay;
         public List<PcApp> Apps = new List<PcApp>();
@@ -48,7 +48,7 @@ namespace PlayNowStream
                 foreach (var o in MiniJson.Arr(MiniJson.Get(MiniJson.Parse(File.ReadAllText(FilePath)), "pcs")) ?? new List<object>())
                 {
                     string S(string k) => MiniJson.Str(o, k) ?? "";
-                    var p = new Pc { Uuid = S("uuid"), Name = S("name"), Address = S("address"), Mac = S("mac"), Cert = S("cert"), Code = S("code"), Kind = S("kind"), LastApp = S("lastApp"), Port = (int)MiniJson.Num(o, 47989, "port"), HttpsPort = (int)MiniJson.Num(o, 0, "httpsPort"), Scale = (int)MiniJson.Num(o, 100, "scale"), VirtualDisplay = MiniJson.Bool(o, false, "vdisplay") };
+                    var p = new Pc { Uuid = S("uuid"), Name = S("name"), Address = S("address"), Mac = S("mac"), Cert = S("cert"), Code = S("code"), Kind = S("kind"), LastApp = S("lastApp"), Preset = S("preset"), Port = (int)MiniJson.Num(o, 47989, "port"), HttpsPort = (int)MiniJson.Num(o, 0, "httpsPort"), Scale = (int)MiniJson.Num(o, 100, "scale"), VirtualDisplay = MiniJson.Bool(o, false, "vdisplay") };
                     foreach (var a in MiniJson.Arr(MiniJson.Get(o, "apps")) ?? new List<object>()) p.Apps.Add(new PcApp { Id = (int)MiniJson.Num(a, 0, "id"), Name = MiniJson.Str(a, "name") ?? "", Hdr = MiniJson.Bool(a, true, "hdr") });
                     p.Paired = p.Known;
                     l.Add(p);
@@ -62,7 +62,7 @@ namespace PlayNowStream
             lock (Gate)
             {
                 var o = MiniJson.O("v", 1.0, "pcs", All.Select(p => (object)MiniJson.O("uuid", p.Uuid, "name", p.Name, "address", p.Address, "port", (double)p.Port, "httpsPort", (double)p.HttpsPort, "mac", p.Mac, "cert", p.Cert, "code", p.Code, "kind", p.Kind,
-                    "lastApp", p.LastApp, "vdisplay", p.VirtualDisplay, "scale", (double)p.Scale, "apps", p.Apps.Select(a => (object)MiniJson.O("id", (double)a.Id, "name", a.Name, "hdr", a.Hdr)).ToList())).ToList());
+                    "lastApp", p.LastApp, "preset", p.Preset, "vdisplay", p.VirtualDisplay, "scale", (double)p.Scale, "apps", p.Apps.Select(a => (object)MiniJson.O("id", (double)a.Id, "name", a.Name, "hdr", a.Hdr)).ToList())).ToList());
                 try { File.WriteAllText(FilePath + ".tmp", MiniJson.Write(o), new UTF8Encoding(false)); if (File.Exists(FilePath)) File.Replace(FilePath + ".tmp", FilePath, null); else File.Move(FilePath + ".tmp", FilePath); }
                 catch (Exception ex) { Kit.Log("pcs.json 저장 실패: " + ex.Message); }
             }

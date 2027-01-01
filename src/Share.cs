@@ -103,7 +103,8 @@ namespace PlayNowStream
                         lv.SelectedIndexChanged += (s, e) => { if (_demo) return; if (lv.SelectedIndex == 2) Perms(cl); else { cl.Perm = lv.SelectedIndex == 0 ? st.All : view; if (HostLink.SetPerm(cl.Uuid, cl.Perm) == null) Dialogs.Error(this, "공유 프로그램에 적용하지 못했습니다"); } };
                         var un = new TButton("해제", BtnKind.Ghost); un.Click += (s, e) => { if (!_demo && Dialogs.Confirm(this, I18n.F("{0} 의 연결을 지웁니다. 다시 쓰려면 PIN 으로 연결해야 합니다.", cl.Name), "해제", "취소", true)) { Show(HostLink.Unpair(cl.Uuid)); } };
                         var nm = new Label { Text = cl.Name, AutoSize = false, Size = new Size(T.Dpi(210), T.Fh(24)), AutoEllipsis = true, UseMnemonic = false, ForeColor = T.Cur.Text, BackColor = Color.Transparent, TextAlign = ContentAlignment.MiddleLeft, Margin = new Padding(0, T.Dpi(6), T.Dpi(8), 0) };
-                        box.Controls.Add(L.Row(nm, lv, un));
+                        var seat = _demo ? null : Guests.Of(cl.Uuid); var gs = new TButton(seat == null ? "친구 자리" : "친구 자리 끝내기", BtnKind.Ghost); gs.Click += (s, e) => { if (!_demo) GuestSeat(cl); };
+                        box.Controls.Add(L.Row(nm, lv, gs, un)); if (seat != null) { lv.Enabled = false; box.Controls.Add(Sub(I18n.T("친구 자리") + " · " + Guests.Left(seat))); }
                     }
                     var nf = new TCheck("새로 연결하는 기기에 모두 허용 (마우스 · 키보드 · 앱 실행까지)") { Checked = st.NewFull }; nf.CheckedChanged += (s, e) => { if (!_demo) HostLink.SetNewFull(nf.Checked); };
                     box.Controls.Add(nf); if (!st.NewFull) box.Controls.Add(Sub("꺼 두면 새 기기는 보기만 됩니다. 처음 연결한 기기는 여기서 '모두 허용' 으로 바꿔 주세요."));
@@ -114,6 +115,19 @@ namespace PlayNowStream
             box.Controls.Add(L.Text("읽는 중…", true));
             Task.Run(() => running ? HostLink.Clients() : null).ContinueWith(r => Ui(() => Show(r.Result)));
         }
+        /// <summary>정한 시간 동안만 컨트롤러 + 보기</summary>
+        void GuestSeat(HostLink.Client cl)
+        {
+            bool ok;
+            if (Guests.Of(cl.Uuid) != null) ok = Guests.End(cl.Uuid);
+            else
+            {
+                int k = Dialogs.Pick(this, I18n.F("{0} 을(를) 정한 시간 동안 컨트롤러와 화면 보기만 되게 합니다. 끝나면 지금 권한으로 돌아갑니다 (이 앱이 켜져 있을 때).", cl.Name), Guests.Minutes.Select(Minutes).ToList(), 1, I18n.T("친구 자리"));
+                if (k < 0) return; ok = Guests.Give(cl, Guests.Minutes[k]) != null;
+            }
+            if (!ok) Dialogs.Error(this, "공유 프로그램에 적용하지 못했습니다"); RefreshPage();
+        }
+        static string Minutes(int m) => m >= 60 ? I18n.F("{0}시간", m / 60) : I18n.F("{0}분", m);
         void Perms(HostLink.Client cl)
         {
             var cs = new List<(uint bit, TCheck c)>();

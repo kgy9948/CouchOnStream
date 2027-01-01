@@ -59,7 +59,7 @@ namespace PlayNowStream
             var g = new TCard("게임패드");
             Full(g, Chk("게임패드 여러 개 쓰기", () => StreamOptions.MultiPad, x => StreamOptions.MultiPad = x)); Full(g, Chk("A/B · X/Y 바꾸기 (닌텐도 배치)", () => StreamOptions.SwapAB, x => StreamOptions.SwapAB = x)); Full(g, Chk("다른 창을 쓰는 동안에도 게임패드 보내기", () => StreamOptions.PadBackground, x => StreamOptions.PadBackground = x));
             Full(g, Chk("게임패드로 이 앱도 다루기 (방향 = 이동 · A = 누르기 · LB/RB = 메뉴)", () => Kit.GetBool("pad.nav", true), x => Kit.Set("pad.nav", x))); f.Controls.Add(g);
-            var q = new TCard("끝낼 때"); Full(q, Chk("접속을 끝내면 그 PC 의 게임도 끝내기", () => StreamOptions.QuitAfter, x => StreamOptions.QuitAfter = x)); f.Controls.Add(q);
+            var q = new TCard("끊겼을 때 · 끝낼 때"); Full(q, Chk("접속 중에 끊기면 알아서 다시 잇기 (자주 끊기면 화질을 한 단계씩 낮춤)", () => Again.On, x => Again.On = x)); Full(q, Chk("접속을 끝내면 그 PC 의 게임도 끝내기", () => StreamOptions.QuitAfter, x => StreamOptions.QuitAfter = x)); f.Controls.Add(q);
             var k = new TCard("접속 중 단축키");
             foreach (var (key, d) in new[] { ("Ctrl + Alt + Shift + Q", "접속 끝내기 (게임패드: Start + Select + LB + RB)"), ("Ctrl + Alt + Shift + Z", "마우스 · 키보드 잠깐 놓아주기"), ("Ctrl + Alt + Shift + X", "전체 화면 ↔ 창"), ("Ctrl + Alt + Shift + D", "최소화"), ("Ctrl + Alt + Shift + S", "속도 · 지연 표시 (게임패드: Select + LB + RB + X)"), ("Ctrl + Alt + Shift + M", "게임용 ↔ 작업용 마우스"), ("Ctrl + Alt + Shift + V", "이 PC 에 복사한 글을 그 PC 에 입력") }) Row(k, key, L.Text(d, true));
             f.Controls.Add(k);

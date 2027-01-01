@@ -89,11 +89,18 @@ namespace PlayNowStream
         // ── 접속 창 ──
         public sealed class Session
         {
-            public Pc Pc; public string App; public DateTime Since = DateTime.Now; public bool Connected; public string Error = ""; public Process P;
+            public Pc Pc; public string App; public DateTime Since = DateTime.Now; public bool Connected, ByUser; public string Error = ""; public Process P;
+            /// <summary>접속된 때 (끊겼을 때 얼마나 버텼는지)</summary>
+            public DateTime Up;
+            /// <summary>네트워크가 끊겨 오류 창만 남은 접속을 닫음 (닫힌 뒤 Again 이 다시 이음)</summary>
+            public void Drop()
+            {
+                var p = P; Task.Run(() => { try { Thread.Sleep(1200); if (p.HasExited) return; var b = Encoding.ASCII.GetBytes("close\n"); p.StandardInput.BaseStream.Write(b, 0, b.Length); p.StandardInput.BaseStream.Flush(); if (!p.WaitForExit(4000)) p.Kill(); } catch { } });
+            }
             /// <summary>사용자가 끊는 것과 같게 끝내라고 알리고, 6초 안에 안 끝나면 강제로</summary>
             public void Close()
             {
-                var p = P;
+                var p = P; ByUser = true;
                 try { var b = Encoding.ASCII.GetBytes("close\n"); p.StandardInput.BaseStream.Write(b, 0, b.Length); p.StandardInput.BaseStream.Flush(); } catch (Exception ex) { Kit.Log("끊기: " + ex.Message); }
                 Task.Run(() => { try { if (!p.WaitForExit(6000)) p.Kill(); } catch { } });
             }
@@ -110,7 +117,7 @@ namespace PlayNowStream
             var o = MiniJson.O("address", address, "port", (double)port, "httpsPort", 0.0, "cert", pc.Cert, "name", pc.Name, "appId", (double)app.Id, "appName", app.Name, "runningName", running,
                 "theme", T_Dark ? "dark" : "light", "clipboard", StreamOptions.Clipboard, "virtualDisplay", pc.VirtualDisplay && pc.CanVirtualDisplay, "scale", (double)pc.Scale, "denied", I18n.T("이 기기에는 보기만 허용되어 있습니다. 그 PC 의 CouchOn Stream › 이 PC 공유 › 연결된 기기에서 이 기기를 '모두 허용' 으로 바꿔 주세요."), "hdr", app.Hdr);
             File.WriteAllText(spec, MiniJson.Write(o), new UTF8Encoding(false));
-            var si = Info("stream pc app --spec " + Kit.Quote(spec) + " " + StreamOptions.Args(tunnel));
+            var si = Info("stream pc app --spec " + Kit.Quote(spec) + " " + StreamOptions.Args(tunnel, pc.Preset, Again.Factor(pc)));
             si.RedirectStandardInput = true;
             var ses = new Session { Pc = pc, App = app.Name };
             var p = new Process { StartInfo = si, EnableRaisingEvents = true };
@@ -120,8 +127,8 @@ namespace PlayNowStream
                 try
                 {
                     var j = MiniJson.Parse(e.Data); var ev = MiniJson.Str(j, "event");
-                    if (ev == "connected") { ses.Connected = true; try { File.Delete(spec); } catch { } Fire(); }
-                    if (ev == "error") { ses.Error = MiniJson.Str(j, "detail") ?? ""; Kit.Log("접속 " + pc.Name + ": " + ses.Error); }
+                    if (ev == "connected") { ses.Connected = true; ses.Up = DateTime.Now; try { File.Delete(spec); } catch { } Fire(); }
+                    if (ev == "error") { ses.Error = MiniJson.Str(j, "detail") ?? ""; Kit.Log("접속 " + pc.Name + ": " + ses.Error); if (ses.Connected && !ses.ByUser && Again.On) ses.Drop(); }
                 }
                 catch { }
             };
@@ -132,6 +139,7 @@ namespace PlayNowStream
                 try { File.Delete(spec); } catch { }
                 try { lock (log) File.WriteAllText(Path.Combine(Data, "last-session.log"), log.ToString()); } catch { }
                 lock (_sessions) _sessions.Remove(ses);
+                if (ses.Connected && !ses.ByUser && ses.Error.Length > 0) { var __ = Again.Dropped(pc, app, (DateTime.Now - ses.Up).TotalSeconds); }   // 접속 중에 끊김
                 Fire();
                 Task.Delay(700).ContinueWith(_ => Pcs.Check(pc));   // 그 PC 에서 게임이 계속 도는지 (이어서 · 접속)
             };

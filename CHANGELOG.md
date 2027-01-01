@@ -1,5 +1,17 @@
 # 변경 내역 · Changelog
 
+## 1.2.0 (2027-01-02) — 알아서 다시 잇기 · PC 마다 화질 · Reconnects by itself, picture per PC
+- **알아서 다시 잇기**: 접속 중에 네트워크가 끊기면 같은 PC 의 같은 게임으로 다시 잇습니다. 다섯 번까지 해 보고, 그 사이 '그만' 으로 멈출 수 있습니다. 5분 안에 세 번 끊기면 비트레이트를 한 단계 낮춥니다. 잇자마자 끊기는 일이 세 번 이어지면 멈춥니다. 조작 › 끊겼을 때에서 끌 수 있습니다
+- **길 재 보기**: PC 의 더 보기 메뉴에서 왕복 시간과 흔들림을 재고 어울리는 화질을 권합니다 (전송 속도는 재지 않습니다)
+- **이 PC 의 화질**: 집의 PC 는 고화질, 밖의 PC 는 데이터 절약처럼 PC 마다 다르게 정할 수 있습니다
+- **친구 자리**: 연결한 기기에 30분~4시간 동안만 컨트롤러와 화면 보기를 허락합니다. 시간이 지나면 원래 권한으로 돌아갑니다
+
+---
+- **Reconnects by itself**: if the network drops while connected, it goes back to the same game on the same PC. It tries up to five times and you can press Stop. After three drops within 5 minutes the bitrate goes down one step. If it drops right after connecting three times in a row, it stops. Turn it off under Controls › When it drops or ends
+- **Measure the connection**: in a PC's More menu, measures round trip and jitter and suggests a picture setting (transfer speed is not measured)
+- **Picture for this PC**: for example high quality for the PC at home and data saver for the one far away
+- **Guest seat**: allow a paired device the controller and viewing only, for 30 minutes to 4 hours. Then its earlier rights return
+
 ## 1.1.2 (2027-01-01) — 안전 업데이트 · Security update
 - **안전 업데이트입니다. 꼭 업데이트해 주세요.** 스트리밍 프로그램(StreamOn)의 설정 페이지를 같은 네트워크의 다른 사람이 열 수 있던 문제를 막았습니다. CouchOn Stream 을 한 번 켜면 설정 페이지에 길고 임의로 만든 비밀번호가 정해집니다. 이미 직접 정한 비밀번호는 바꾸지 않습니다
 - **웹 설정 비밀번호**: 이 PC 공유 에서 볼 수 있습니다. 이 Windows 사용자만 읽을 수 있게 보관합니다. 앱이 모르는 비밀번호가 있으면 알려 주고, 직접 정한 것이 아니라면 그 자리에서 초기화할 수 있습니다. 연결한 기기는 그대로입니다

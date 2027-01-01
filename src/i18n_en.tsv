@@ -368,3 +368,32 @@ StreamOn 설정 페이지에 이 앱이 정하지 않은 비밀번호가 있습�
 StreamOn 설정 페이지에 로그인할 때 씁니다. 앱이 임의로 정했고, 이 Windows 사용자만 볼 수 있게 보관합니다.	For signing in to the StreamOn settings page. The app chose it at random and stores it so that only this Windows user can read it.
 이 앱이 정하지 않은 비밀번호입니다. 직접 정했다면 그대로 두세요.	This app did not set this password. If you did, keep it.
 정한 기억이 없으면 초기화하세요. 지금 스트리밍이 끊기고 StreamOn 이 다시 켜지며, 앱이 새 비밀번호를 정합니다. 연결한 기기는 그대로입니다. 초기화한 뒤 '웹에서 설정'의 앱 목록에 모르는 항목이 없는지, 연결된 기기에 모르는 기기가 없는지 확인하세요.	If you do not remember setting one, reset it. Streaming stops, StreamOn restarts and the app sets a new password. Paired devices stay. Afterwards check the app list in the web settings and your paired devices for entries you do not know.
+{0}시간 {1}분 남음	{0} h {1} min left
+{0}분 남음	{0} min left
+친구 자리	Guest seat
+친구 자리 끝내기	End guest seat
+PC 기본 출력 장치	PC default output
+PC 의 다른 출력 장치	Another PC output
+PC 와 폰 둘 다	PC and phone
+폰에서만	Phone only
+{0}시간	{0} h
+{0}분	{0} min
+연결이 자주 끊겨 화질을 낮춰 다시 잇습니다	The connection drops often: reconnecting with a lighter picture
+연결이 끊겨 다시 잇습니다	Connection lost: reconnecting
+다시 잇지 못했습니다. 그 PC 와 네트워크를 확인하세요	Could not reconnect. Check that PC and your network
+다시 잇는 중… {0}/{1}	Reconnecting… {0}/{1}
+그만	Stop
+이 PC 의 화질	Picture for this PC
+공통 설정	Common settings
+길 재 보기	Measure the connection
+{0} 까지 재는 중	Measuring the way to {0}
+신호를 30번 주고받습니다	Sending 30 short signals
+이 길에는 '{0}' 이(가) 어울립니다. 이 PC 에 접속할 때만 쓸까요? 속도는 재지 않았으니 화면이 끊기면 '데이터 절약' 으로 바꾸세요.	'{0}' suits this connection. Use it for this PC only? Speed was not measured, so switch to 'Data saver' if the picture stutters.
+'{0}' 쓰기	Use '{0}'
+그 PC 까지 닿지 않았습니다	That PC could not be reached
+왕복 {0} ms · 흔들림 {1} ms · 놓친 것 {2}/{3}	Round trip {0} ms · jitter {1} ms · lost {2}/{3}
+끊겼을 때 · 끝낼 때	When it drops or ends
+접속 중에 끊기면 알아서 다시 잇기 (자주 끊기면 화질을 한 단계씩 낮춤)	Reconnect by itself when the connection drops (lighter picture if it keeps dropping)
+{0} 을(를) 정한 시간 동안 컨트롤러와 화면 보기만 되게 합니다. 끝나면 지금 권한으로 돌아갑니다 (이 앱이 켜져 있을 때).	{0} can use a controller and watch for the time you choose. Afterwards the current rights return (while this app is running).
+다른 PC 에 접속해 플레이 중이라면 끝낸 뒤 업데이트하세요. 이 PC 를 보고 있는 기기의 연결은 끊기지 않습니다 (밖에서 연결 중이면 잠깐 끊김).	If you are playing on another PC, finish first. Devices streaming from this PC stay connected (connections from outside drop for a moment).
+잇자마자 계속 끊겨 그만둡니다. 그 PC 의 상태를 확인하세요	The connection keeps dropping right away, stopped trying. Check that PC

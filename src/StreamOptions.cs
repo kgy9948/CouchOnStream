@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 using System.Windows.Forms;
 using NowKit;
 
@@ -38,12 +39,27 @@ namespace PlayNowStream
         public static bool Clipboard { get => Kit.GetBool("i.clipboard", true); set => Kit.Set("i.clipboard", value); }
         public static bool QuitAfter { get => Kit.GetBool("s.quit", false); set => Kit.Set("s.quit", value); }
 
-        public static (int w, int h) Size()
+        /// <summary>화질에 걸린 값만 (공통 설정 또는 PC 마다 고른 빠른 설정)</summary>
+        public struct Look { public string Res; public int Fps; public double Mbps; public bool VSync, Pacing; }
+        public static Look Now => new Look { Res = Res, Fps = Fps, Mbps = Mbps, VSync = VSync, Pacing = Pacing };
+        /// <summary>빠른 설정의 값. 모르는 이름이면 공통 설정</summary>
+        public static Look Of(string preset)
         {
-            if (Res != "auto" && Display.Parse(Res, out int w, out int h, out _)) return (w, h);
+            if (!Presets.Any(p => p.id == preset)) return Now;
+            var l = new Look { Res = "auto", Fps = 60, VSync = true };
+            if (preset == "latency") { l.VSync = false; l.Fps = 0; }
+            if (preset == "quality") { l.Fps = 0; l.Pacing = true; var s = Size(l); l.Mbps = Math.Min(150, Math.Round(AutoKbps(s.w, s.h, Rate(l)) * 1.6 / 1000)); }
+            if (preset == "saver") { l.Res = "1280x720"; l.Mbps = 5; }
+            return l;
+        }
+        public static (int w, int h) Size() => Size(Now);
+        public static (int w, int h) Size(Look l)
+        {
+            if (l.Res != "auto" && Display.Parse(l.Res, out int w, out int h, out _)) return (w, h);
             var c = Display.Current; return c.W > 0 ? (c.W & ~1, c.H & ~1) : (1920, 1080);
         }
-        public static int Rate() { if (Fps > 0) return Math.Min(500, Math.Max(10, Fps)); int hz = Display.Current.Hz; return hz >= 10 ? hz : 60; }
+        public static int Rate() => Rate(Now);
+        public static int Rate(Look l) { if (l.Fps > 0) return Math.Min(500, Math.Max(10, l.Fps)); int hz = Display.Current.Hz; return hz >= 10 ? hz : 60; }
 
         /// <summary>자동 비트레이트 (kbps): 720p60 10 · 1080p60 20 · 1440p60 40 · 4K60 80 Mbps, 60fps 를 넘으면 완만하게</summary>
         public static int AutoKbps(int w, int h, int fps)
@@ -56,27 +72,28 @@ namespace PlayNowStream
             double f = fps <= 60 ? Math.Max(0.5, fps / 60.0) : Math.Sqrt(fps / 60.0);
             return (int)Math.Round(v * f * 1000);
         }
-        public static int Kbps() { var s = Size(); return Mbps > 0 ? (int)(Mbps * 1000) : AutoKbps(s.w, s.h, Rate()); }
+        public static int Kbps() => Kbps(Now);
+        public static int Kbps(Look l) { var s = Size(l); return l.Mbps > 0 ? (int)(l.Mbps * 1000) : AutoKbps(s.w, s.h, Rate(l)); }
 
         /// <summary>빠른 설정: 저지연 · 균형 · 고화질 · 데이터 절약</summary>
         public static readonly (string id, string ko)[] Presets = { ("balanced", "균형"), ("latency", "저지연"), ("quality", "고화질"), ("saver", "데이터 절약") };
         public static void Preset(string id)
         {
-            Codec = "auto"; Decoder = "auto"; Yuv444 = false; Mbps = 0; Res = "auto"; Pacing = false; VSync = true; Fps = 60;
-            if (id == "latency") { VSync = false; Fps = 0; }
-            if (id == "quality") { Fps = 0; Pacing = true; var s = Size(); Mbps = Math.Min(150, Math.Round(AutoKbps(s.w, s.h, Rate()) * 1.6 / 1000)); }
-            if (id == "saver") { Res = "1280x720"; Mbps = 5; }
+            var l = Of(id); Codec = "auto"; Decoder = "auto"; Yuv444 = false;
+            Res = l.Res; Fps = l.Fps; Mbps = l.Mbps; VSync = l.VSync; Pacing = l.Pacing;
             Kit.Set("v.preset", id);
         }
 
-        public static string Args(bool tunnel)
+        /// <summary>factor: 자주 끊길 때 비트레이트를 낮추는 비율 (2 Mbps 아래로는 낮추지 않음)</summary>
+        public static string Args(bool tunnel, string preset = "", double factor = 1)
         {
-            var s = Size(); var a = new List<string>();
+            var l = Of(preset); int kbps = Kbps(l); if (factor < 1) kbps = Math.Min(kbps, Math.Max(2000, (int)(kbps * factor)));
+            var s = Size(l); var a = new List<string>();
             void V(string n, string v) { a.Add("--" + n); a.Add(v); }
             void F(string n, bool on) => a.Add((on ? "--" : "--no-") + n);
-            V("resolution", s.w + "x" + s.h); V("fps", Rate().ToString(CultureInfo.InvariantCulture)); V("bitrate", Kbps().ToString(CultureInfo.InvariantCulture));
+            V("resolution", s.w + "x" + s.h); V("fps", Rate(l).ToString(CultureInfo.InvariantCulture)); V("bitrate", kbps.ToString(CultureInfo.InvariantCulture));
             V("display-mode", Window); V("video-codec", Codec); V("video-decoder", Decoder); V("audio-config", Audio); V("capture-system-keys", SysKeys);
-            F("hdr", Hdr); F("yuv444", Yuv444); F("vsync", VSync); F("frame-pacing", Pacing && VSync); F("performance-overlay", Stats); F("game-optimization", MatchHost);
+            F("hdr", Hdr); F("yuv444", Yuv444); F("vsync", l.VSync); F("frame-pacing", l.Pacing && l.VSync); F("performance-overlay", Stats); F("game-optimization", MatchHost);
             F("audio-on-host", AudioOnHost); F("mute-on-focus-loss", MuteUnfocused); F("absolute-mouse", DesktopMouse); F("multi-controller", MultiPad);
             F("swap-gamepad-buttons", SwapAB); F("background-gamepad", PadBackground); F("reverse-scroll-direction", ReverseScroll); F("touchscreen-trackpad", TouchTrackpad);
             F("quit-after", QuitAfter); F("keep-awake", true);
